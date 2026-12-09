@@ -1,0 +1,543 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * El sitio es oscuro y no tiene modo claro en v1 (AGENTS §5). `<html>` lleva
+ * la clase `dark` fija, así que las reglas `dark:` de las primitivas de shadcn
+ * siempre aplican: están pensadas justo para un fondo oscuro
+ * (prompts/tokens.md, P1).
+ */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Alan Sans titula; Space Grotesk es todo lo demás (PRD 3.1). */
+  --font-sans: var(--font-space-grotesk);
+  --font-heading: var(--font-alan-sans);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Estados que el PRD pide y shadcn no trae (prompts/tokens.md, P3). */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+
+  /*
+   * Colores de temporada y fondo noche (prompts/portada.md, P3). Son de
+   * ilustración; en la Portada también van en las palabras y rótulos que
+   * aprueba la excepción E2. Nunca en avisos ni en el contador (AGENTS §5).
+   */
+  --color-season-1: var(--season-1);
+  --color-season-2: var(--season-2);
+  --color-season-3: var(--season-3);
+  --color-season-4: var(--season-4);
+  --color-night: var(--night);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /*
+   * Los números de los pósters del método (prompts/portada.md, P4): 220 px.
+   * El paso mayor de Tailwind es de 128 px.
+   */
+  --text-cartel: 13.75rem;
+  --text-cartel--line-height: 0.78;
+}
+
+/*
+ * Paleta de UnivelMas (design/colores.json y PRD 3.1). Lo que ninguno de los
+ * dos define sale del tema oscuro `neutral` v4 de shadcn (prompts/tokens.md, P2).
+ * Los cuatro colores de temporada son de ilustración (prompts/portada.md, P3).
+ */
+:root {
+  --background: #0f0f0f;
+  --foreground: #ffffff;
+
+  --card: #1a1d24;
+  --card-foreground: #ffffff;
+  --popover: #1a1d24;
+  --popover-foreground: #ffffff;
+
+  /* La acción principal. Color de marca, no de temporada (PRD 3.1). */
+  --primary: #00d7fc;
+  --primary-foreground: #0f0f0f;
+
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: #ffffff;
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: #fafafa;
+
+  /* Papel de shadcn: superficie de hover de menús. No es un color de marca. */
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: #ffffff;
+
+  /* Error real. Nunca para «quedan pocos lugares» (AGENTS §5). */
+  --destructive: #ff6467;
+  --destructive-foreground: #0f0f0f;
+
+  /* Lugar confirmado o pago recibido. Nunca en el contador. */
+  --success: #05df72;
+  --success-foreground: #0f0f0f;
+
+  /* Pendiente: apartado sin pago, pago por confirmar, lista de espera. */
+  --warning: #ffb900;
+  --warning-foreground: #0f0f0f;
+
+  /* El «texto tenue» del PRD: duración, fecha, datos menores. */
+  --subtle-foreground: #C9CFDB;
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  /* Sin uso en v1; son parte del tema estándar de shadcn. */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+
+  /* Radios: la escala de shadcn sobre `--radius`. El UI kit sólo aporta los colores. */
+  --radius: 0.625rem;
+
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+
+  /* design/colores.json: t1-rosa, t2-naranja, t3-verde, t4-cian y fondo-noche. */
+  --season-1: #fa1859;
+  --season-2: #ff5500;
+  --season-3: #85dc01;
+  --season-4: #00d7fc;
+  --night: #0b1b3a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+  /* Red de seguridad: un contenido más ancho que la pantalla no provoca scroll horizontal. */
+  html {
+    overflow-x: clip;
+  }
+  /*
+   * El sitio sólo es oscuro: barras de scroll y controles nativos también.
+   * El menú fijo mide h-16; las anclas y el foco con Tab quedan 4 de espacio
+   * por debajo de él, nunca tapados (web-design-guidelines).
+   */
+  /* Sin la espera del doble toque en celular (web-design-guidelines). */
+  a,
+  button {
+    touch-action: manipulation;
+  }
+  html {
+    color-scheme: dark;
+    scroll-padding-top: calc(var(--spacing) * 20);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Portada (prompts/portada.md v8, P3 y P7)                                   */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * Desplazamiento suave a las anclas del menú, sólo si la persona no pidió
+ * movimiento reducido.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Con movimiento reducido, las primitivas de shadcn tampoco animan (criterio 22). */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="accordion-content"],
+  [data-slot="dialog-content"],
+  [data-slot="dialog-overlay"] {
+    animation: none !important;
+  }
+}
+
+/*
+ * El menú (P1). Por defecto es sólido: así se ve sin soporte de animación por
+ * scroll o con movimiento reducido. Con soporte, arriba de todo es
+ * transparente, con un degradado que cuida el contraste sobre el arte, y se
+ * vuelve sólido en los primeros 80 px de scroll. El degradado queda debajo del
+ * color sólido cuando éste llega, así que no hay que animarlo.
+ */
+.menu-sitio {
+  background-color: var(--background);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--background) 85%, transparent),
+    transparent
+  );
+  border-bottom: 1px solid var(--border);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-sitio {
+      animation: menu-oscurece linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80px;
+    }
+  }
+}
+
+@keyframes menu-oscurece {
+  from {
+    background-color: transparent;
+    border-bottom-color: transparent;
+  }
+  to {
+    background-color: var(--background);
+    border-bottom-color: var(--border);
+  }
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Fondos de la Portada (P3). Sólo tokens: ningún hex.                          */
+/* -------------------------------------------------------------------------- */
+
+/* Billboard: la luz noche, que respira, va en su propia capa (P7). */
+.fondo-billboard-luz {
+  background: radial-gradient(
+    ellipse at 50% 15%,
+    var(--night) 0%,
+    var(--background) 70%
+  );
+}
+
+/* El velo cuida el contraste del texto: abajo siempre; a la izquierda desde `lg`. */
+.fondo-billboard-velo {
+  background: linear-gradient(0deg, var(--background) 0%, transparent 45%);
+}
+
+@media (min-width: 64rem) {
+  .fondo-billboard-luz {
+    background: radial-gradient(
+      ellipse at 72% 40%,
+      var(--night) 0%,
+      var(--background) 70%
+    );
+  }
+
+  .fondo-billboard-velo {
+    background:
+      linear-gradient(
+        90deg,
+        var(--background) 0%,
+        color-mix(in oklab, var(--background) 92%, transparent) 38%,
+        transparent 70%
+      ),
+      linear-gradient(0deg, var(--background) 0%, transparent 30%);
+  }
+}
+
+.fondo-herencia {
+  background: radial-gradient(var(--night) 0%, var(--background) 80%);
+}
+
+.fondo-plan {
+  background: radial-gradient(
+    ellipse at 20% 0%,
+    var(--night) 0%,
+    var(--card) 80%
+  );
+}
+
+/* Cada póster tiñe su degradado con su temporada: `--poster` lo pone la página. */
+.fondo-poster {
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    color-mix(in oklab, var(--poster) 22%, var(--card)) 0%,
+    color-mix(in oklab, var(--card) 60%, var(--background)) 85%
+  );
+}
+
+/*
+ * Números gigantes de los pósters (P11): relleno del fondo y contorno del
+ * color de su temporada (`--contorno`). Los 4 px son grosor de trazo.
+ */
+.numero-contorno {
+  color: var(--background);
+  -webkit-text-stroke: 4px var(--contorno, var(--foreground));
+}
+
+/*
+ * La raya que tacha «are» en el post de Mr. Iggy (P11). Sin animación se ve
+ * completa: la raya es un pseudoelemento, no el `line-through` nativo, para
+ * poder llenarla con `transform`.
+ */
+.tachado {
+  position: relative;
+  text-decoration: none;
+}
+
+.tachado::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 55%;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Movimiento (P7): sólo en escritorio y sin movimiento reducido.              */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * Reglas:
+ * - Sólo `transform` y `opacity`. Los px de desplazamiento son movimiento, no
+ *   espaciado.
+ * - El estado inicial existe sólo dentro de los `@keyframes`: en celular, sin
+ *   soporte o con movimiento reducido, todo se ve completo y quieto.
+ * - `--i` (0, 1, 2…) escalona piezas hermanas.
+ * - El `h1`, los asientos y los números del contador no se mueven.
+ */
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  /* Por tiempo: el + del logo se arma al cargar, cada barra desde su lado. */
+  .anima-logo rect {
+    animation: logo-arma 500ms ease-out both;
+  }
+  .anima-logo [data-lado="arriba"] {
+    --desde: 0 -40px;
+  }
+  .anima-logo [data-lado="izquierda"] {
+    --desde: -40px 0;
+    animation-delay: 60ms;
+  }
+  .anima-logo [data-lado="derecha"] {
+    --desde: 40px 0;
+    animation-delay: 120ms;
+  }
+  .anima-logo [data-lado="abajo"] {
+    --desde: 0 40px;
+    animation-delay: 180ms;
+  }
+
+  /* La luz del billboard respira. */
+  .anima-resplandor {
+    animation: respira 12s ease-in-out infinite alternate;
+  }
+
+  /* Entrada escalonada al cargar: rótulo, ficha, precio y botones. */
+  .anima-escalon {
+    animation: entra-arriba-16 400ms ease-out both;
+    animation-delay: calc(150ms + var(--i, 0) * 80ms);
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Entrada desde abajo, escalonada por `--i`. */
+    .anima-entra {
+      animation: entra-arriba ease-out both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 10%)
+        entry calc(50% + var(--i, 0) * 10%);
+    }
+
+    .anima-entra-izq,
+    .anima-entra-der {
+      animation: entra-izq ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    .anima-entra-der {
+      animation-name: entra-der;
+    }
+
+    /* Fundido sin desplazamiento: la frase de «Su tiempo» y el contador. */
+    .anima-funde {
+      animation: funde ease-out both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 80%;
+    }
+
+    /* La firma: la barra que se llena, una tras otra por `--i`. */
+    .anima-llena {
+      transform-origin: left;
+      animation: llena-x ease-out both;
+      animation-timeline: view();
+      animation-range: cover calc(15% + var(--i, 0) * 7%)
+        cover calc(30% + var(--i, 0) * 7%);
+    }
+
+    /* El número del póster va más lento que el póster. */
+    .anima-numero {
+      animation: paralaje linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+
+    /* Mr. Iggy: la raya tacha «are» y luego aparece «is». */
+    .anima-tacha::after {
+      animation: llena-x ease-out both;
+      animation-timeline: view();
+      animation-range: cover 30% cover 40%;
+    }
+
+    .anima-aparece {
+      animation: funde ease-out both;
+      animation-timeline: view();
+      animation-range: cover 40% cover 48%;
+    }
+  }
+}
+
+@keyframes logo-arma {
+  from {
+    opacity: 0;
+    translate: var(--desde, 0 0);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes respira {
+  from {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes entra-arriba-16 {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes entra-arriba {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes entra-izq {
+  from {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes entra-der {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes funde {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes llena-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes paralaje {
+  from {
+    transform: translateY(24px);
+  }
+  to {
+    transform: translateY(-24px);
+  }
+}
