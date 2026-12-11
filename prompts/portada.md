@@ -739,7 +739,7 @@ Actualizados junto con este prompt: `docs/prd-ejecutable.md` (v3.4), `docs/funci
 
 **Del PRD v3.4 (Pantalla 1):**
 
-1. En un celular la promesa y el precio «$500.00 MXN al mes con IVA, congelado 12 meses» se ven sin bajar.
+1. En un celular la promesa y el precio «$500.00 MXN al mes con IVA incluido, congelado por 12 meses» se ven sin bajar.
 2. La suma de los lugares de los 2 horarios es igual al total del contador (1 + 3 = 4).
 3. La única acción principal es «Ver clase demo», en blanco, y lleva a Registro; puede repetirse en el menú.
 4. No aparece precio tachado, precio «regular», descuento ni pago anual.
