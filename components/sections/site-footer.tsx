@@ -1,7 +1,10 @@
+import { Logo } from "@/components/sections/logo";
 import type { UiCopy } from "@/content/types";
 
 type SiteFooterProps = {
   readonly copy: UiCopy["footer"];
+  /** Las piezas del logo: las mismas del menú. */
+  readonly marca: UiCopy["menu"]["marca"];
 };
 
 type Red = UiCopy["footer"]["redes"][number]["red"];
@@ -24,14 +27,17 @@ const ICONOS: Record<Red, string> = {
  * C: marca, «Sobre nosotros», redes y enlaces, en una columna. Mientras una
  * red no tenga dirección, apunta a `"#"` y no abre otra pestaña.
  */
-export function SiteFooter({ copy }: SiteFooterProps) {
+export function SiteFooter({ copy, marca }: SiteFooterProps) {
   return (
     <footer className="border-t border-card bg-background">
       <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-6 pt-16 pb-12 md:px-8">
         <div className="max-w-md">
-          <p translate="no" className="flex items-center gap-2 text-sm text-subtle-foreground">
-            <Mas />
-            {copy.marca}
+          {/* El logo, en la proporción del menú: letra de 20 px con el + de 20. */}
+          <p translate="no" className="text-xl text-foreground">
+            <span className="sr-only">{copy.marca}</span>
+            <span aria-hidden className="flex items-center gap-1.5">
+              <Logo marca={marca} claseMas="size-5" />
+            </span>
           </p>
           <p className="mt-4 text-sm font-medium text-foreground">{copy.sobre.titulo}</p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy.sobre.texto}</p>
@@ -70,17 +76,5 @@ export function SiteFooter({ copy }: SiteFooterProps) {
         </nav>
       </div>
     </footer>
-  );
-}
-
-/** El + del logo a 16 px (P2): la geometría del diseño, tal cual. */
-function Mas() {
-  return (
-    <svg viewBox="0 0 150 150" aria-hidden className="size-4">
-      <rect x="61" y="2" width="28" height="68" rx="14" className="fill-season-3" />
-      <rect x="2" y="61" width="68" height="28" rx="14" className="fill-season-1" />
-      <rect x="80" y="61" width="68" height="28" rx="14" className="fill-season-4" />
-      <rect x="61" y="80" width="28" height="68" rx="14" className="fill-season-2" />
-    </svg>
   );
 }

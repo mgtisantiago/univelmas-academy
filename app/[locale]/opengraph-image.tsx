@@ -4,11 +4,12 @@ import { ImageResponse } from "next/og";
 
 import { getContent } from "@/content";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n";
-import { BRAND_BACKGROUND, LOGO_PATH } from "@/lib/seo";
+import { BRAND_BACKGROUND, LOGO_PATH, LOGO_RATIO } from "@/lib/seo";
 
 /**
  * Imagen para compartir en Facebook, WhatsApp y X (prompts/seo.md, P5): el logo
- * centrado sobre el fondo del sitio, sin texto encima. Facebook y WhatsApp no
+ * horizontal centrado sobre el fondo del sitio, en su proporción real y sin
+ * texto encima. Facebook y WhatsApp no
  * aceptan SVG, así que se pinta a PNG en el build.
  */
 
@@ -28,6 +29,9 @@ export function generateStaticParams() {
 const logo = await readFile(join(process.cwd(), "public", LOGO_PATH), "base64");
 const logoSrc = `data:image/svg+xml;base64,${logo}`;
 
+/** Ancho del logo: deja margen a los lados; el alto sale de su proporción. */
+const logoWidth = 880;
+
 export default function Image() {
   return new ImageResponse(
     (
@@ -41,7 +45,7 @@ export default function Image() {
           background: BRAND_BACKGROUND,
         }}
       >
-        <img src={logoSrc} alt="" width={size.height} height={size.height} />
+        <img src={logoSrc} alt="" width={logoWidth} height={Math.round(logoWidth / LOGO_RATIO)} />
       </div>
     ),
     size,

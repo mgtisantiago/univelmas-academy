@@ -106,7 +106,7 @@ export default async function RootLayout(props: LayoutProps<"/[locale]">) {
 
         {props.children}
 
-        <SiteFooter copy={ui.footer} />
+        <SiteFooter copy={ui.footer} marca={ui.menu.marca} />
 
         <script
           type="application/ld+json"

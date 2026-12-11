@@ -83,7 +83,7 @@ Todos los pares de texto pasan AA (4.5:1). No hay nada que reportar a Santiago.
 | `app/[locale]/not-found.tsx` | El rótulo «Error 404» usa `text-2xs` y `text-brand-accent-foreground` | Dos clases que dejan de existir |
 | `lib/seo.ts` | `IMAGE_BACKGROUND = "#0F0F0F"`, el fondo de las imágenes que genera `ImageResponse` (prompts/seo.md v5). Satori no lee variables CSS, así que ahí el hex es inevitable | No: es de UnivelMas. Se renombra (P8) |
 | `app/[locale]/opengraph-image.tsx`, `apple-icon.tsx` | Importan `IMAGE_BACKGROUND` | No. Sólo cambia el nombre del import (P8) |
-| `public/logo.svg`, `app/icon.svg` | El logo, con los cuatro colores de temporada | No. Nivel B: no se tocan. Son los únicos lugares donde viven esos colores (PRD 3.1) |
+| `public/logo.svg`, `public/icono.svg`, `app/icon.svg` | El logo, con los cuatro colores de temporada | No. Nivel B: no se tocan. Son los únicos lugares donde viven esos colores (PRD 3.1) |
 | `components/ui/button.tsx`, `badge.tsx`, `card.tsx` | Primitivas de shadcn: usan sólo tokens (`bg-primary`, `border-border`…) y traen reglas `dark:` pensadas para fondo oscuro | No: son de shadcn. `button.tsx` suma `xl` y `hero` (fuera de alcance, sección 1) |
 
 Uso actual de los tokens que se retiran: `brand-accent` y `text-2xs` sólo en `not-found.tsx`; `shadow-stage`, `shadow-lift`, `container-page` y `font-mono` en ningún componente.
@@ -160,7 +160,7 @@ Se retiran IBM Plex Sans y Geist Mono. `--font-mono` deja de redefinirse: si alg
 - `lib/seo.ts`: `IMAGE_BACKGROUND` → `BRAND_BACKGROUND` (P8).
 - `app/[locale]/opengraph-image.tsx` y `apple-icon.tsx`: sólo el nombre del import (P8).
 
-Ningún otro archivo cambia. `components/ui/`, `public/logo.svg` y `app/icon.svg` no se tocan.
+Ningún otro archivo cambia. `components/ui/`, `public/logo.svg`, `public/icono.svg` y `app/icon.svg` no se tocan.
 
 ## 8. Requisitos de implementación
 

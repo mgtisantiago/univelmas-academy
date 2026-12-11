@@ -2,12 +2,12 @@
 
 | Campo | Valor |
 | --- | --- |
-| Versión | 8 |
-| Sale del PRD | PRD-Ejecutable v3.3 (9 dic 2026): bloques 1 a 4 y «Pantalla 1 · Portada». La v3.3 ya trae las excepciones de esta pantalla (3.5) |
-| Entrada de diseño | `design/portada-version-c.html` · HTML exportado de Claude Design, «Portada · Versión C», 8 dic 2026, vista de 1440 px. **Es la única entrada y manda sobre el layout, el copy y el uso del color** |
+| Versión | 9 |
+| Sale del PRD | PRD-Ejecutable v3.4 (11 dic 2026): bloques 1 a 4 y «Pantalla 1 · Portada». La v3.3 trajo las excepciones de esta pantalla; la v3.4, el precio de $500.00 MXN, la promesa nueva, los dos grupos de 10 y las 18 horas al mes |
+| Entrada de diseño | `design/portada-version-c.html` · HTML exportado de Claude Design, «Portada · Versión C», 8 dic 2026, vista de 1440 px. **Es la única entrada y manda sobre el layout y el uso del color.** El copy manda tal como Santiago lo editó a mano en `content/es/portada.ts` (11 dic 2026), que es lo que recoge P8 |
 | Nivel de AGENTS §4 | **C · Referencia estructural** para todo el HTML: se lee su estructura y se reimplementa con Next.js, React, Tailwind y shadcn. **No se copia ni una línea de su código.** **A · Contrato visual**, sólo los colores: todos sus hex ya existen como token. **B · Activo portable**, sólo la geometría del + del logo (P2) |
 | Fuentes del contenido | `docs/narrativa.md` y `docs/funcionamiento.md`, para lo que el HTML deja como marcador |
-| Qué cambió desde la v7 | La v7 se ejecutó el 3 dic 2026 y no gustó. Santiago diseñó la Versión C y **la Portada se regenera para replicarla** (AGENTS §3). Cambios: (a) estructura, orden, copy y color de la Versión C, tal cual; (b) del UI kit sólo los colores; radios, espaciado y tamaños salen de la escala de shadcn y Tailwind (3.3); (c) sin ilustraciones de escena: salen ocho `.svg` y entran cuatro motivos (P6); (d) Temporadas en pestañas, el método en tres pósters, la fila «Continuar viendo» y el mapa de asientos; (e) animaciones nuevas, sólo en escritorio (P7); (f) estructura para celular declarada por tramo (P12); (g) los lugares se ven también en el build de producción hasta que llegue Supabase (P15) |
+| Qué cambió desde la v8 | La v8 se ejecutó el 9 dic 2026 y se ajustó con Santiago hasta el 11 dic. La v9 no rediseña: integra en las secciones 1 a 10 lo que registró el resultado de la v8, para que el prompt describa el código tal como está. (a) Precio de $500.00 MXN y promesa «Habla inglés con clases en vivo en formato de serie» (PRD 3.4). (b) Textos editados por Santiago: billboard, Su tiempo, Temporadas, Método, Protagonistas, Herencia, Plan, Preguntas, acceso y pie (P8). (c) Dos grupos de 10, clases de 90 minutos, 18 horas al mes, nota del sábado y sala de asientos a todo el ancho (P14). (d) La Herencia rueda como apertura de película, también en celular (E9, P7). (e) Debajo de cada póster del método, título y renglones (P11). (f) Pestañas de Temporadas con frase para antojar y motivo al 30 % (P10). (g) Logo compartido entre menú y pie, favicon con el +, asientos con el token `seat-taken`, menú a 320 px, recarga sin sube y baja (P2, P12, P13, P17) |
 
 ---
 
@@ -82,20 +82,21 @@ Santiago decidió que del UI kit **sólo se respetan los colores**. Lo demás es
 - **Sombras.** Ninguna, como el HTML.
 - **El comentario de radios de `globals.css`** se reescribe: «Radios: la escala de shadcn sobre `--radius`. El UI kit sólo aporta los colores».
 
-### 3.4 Excepciones aprobadas (registradas en PRD v3.3)
+### 3.4 Excepciones aprobadas (registradas en PRD v3.3 y v3.4)
 
 La Versión C manda. Donde choca con el PRD o con AGENTS, se aplica la excepción y queda registrada:
 
 | # | Qué dice la regla general | Qué hace la Portada |
 | --- | --- | --- |
 | E1 | La acción principal va en cian (PRD 3.1, criterio 3) | **«Ver clase demo» en blanco** (`foreground`) con texto `background`, en el menú y en el billboard. Sigue siendo la única acción principal. El cian queda como color de marca en «nivel más», «episodio» y el foco |
-| E2 | Los colores de temporada nunca van en textos ni rótulos (AGENTS §5, PRD 3.1) | **Van donde los pone el HTML:** el rótulo «Estreno · Serie original» en verde; el recuadro «En vivo - 11 a 15 años» en rosa; «historia» en rosa; «episodio» en cian; «incluido» y la pastilla «Menos de $50.00 MXN por clase» en verde; «nivel más» en cian; los códigos T1 a T4; las etiquetas «Parte N de 3» y el panel de temporada, con texto `background` encima. Sigue prohibido en avisos y en el contador |
-| E3 | Promesa «En 12 meses, tu hijo domina…» | `h1` «Domina y avanza en hablar inglés, con clases en vivo en formato de serie.» «12 meses» sigue en el precio |
+| E2 | Los colores de temporada nunca van en textos ni rótulos (AGENTS §5, PRD 3.1) | **Van donde los pone el HTML:** el rótulo «Estreno · Modalidad en línea» en verde; el recuadro «En vivo» en rosa; «historia» en rosa; «episodio» en cian; «incluido» y la pastilla «Menos de $30.00 MXN por hora de clase» en verde; «nivel más» en cian; los códigos T1 a T4; las etiquetas «Parte N de 3» y el panel de temporada, con texto `background` encima. Sigue prohibido en avisos y en el contador |
+| E3 | Promesa «En 12 meses, tu hijo domina…» | `h1` «Habla inglés con clases en vivo en formato de serie». «12 meses» sigue en el precio |
 | E4 | Historia y video de PRD 6.1 | `h2` «Un poco de nuestra historia», el texto de la Versión C y el tráiler «Así aprendemos inglés», de 2:00 min |
 | E5 | Sello de confianza «CENNI B2 · Sin contratos» en la Portada | **Sólo «Sin contratos».** El Sello completo sigue en Clase demo y Apartar lugar |
 | E6 | «Cómo empieza» entre las secciones | No hay tramo «Así empieza» |
 | E7 | Una pieza, un color de temporada | Las partes 1, 2 y 3 del episodio van en rosa, naranja y verde |
 | E8 | Preguntas cerradas al cargar (v7) | La primera, «¿Qué equipo necesita?», empieza abierta |
+| E9 | Movimiento sólo en escritorio y sólo con `transform` y `opacity` (P7) | **La Herencia rueda como apertura de película**, también en celular, y usa `filter: blur()` en la cita y `clip-path` en el resaltador (P7, «La Película») |
 
 **Lo que no cambia:**
 - El contador no usa rojo ni verde (criterio 5).
@@ -118,10 +119,12 @@ Las Preguntas frecuentes van en la Portada. Temporadas y Método van en el menú
 | `components/sections/site-header.tsx` | Marca con el + (P2), «Inicio» y botón blanco (E1) |
 | `components/sections/site-header-movil.tsx`, `menu-movil.tsx` | Se quedan; el Dialog suma «Inicio» |
 | `components/sections/site-footer.tsx` | Estructura de la Versión C (P17) |
+| `components/sections/logo.tsx` | El logo «univel + Academy», compartido por el menú y el pie (P2) |
+| `components/sections/pelicula.tsx` | Envuelve la Herencia y pone `data-pelicula` (P7, E9) |
 | `components/sections/video-youtube.tsx` | Se queda la lógica: miniatura, iframe al tocar, 10 s y error. Cambia la miniatura: contorno blanco, círculo de reproducir abajo a la izquierda y su texto (P8) |
 | `components/ui/tabs.tsx` | **No existe.** Se agrega con `npx shadcn@latest add tabs`. La CLI ya mostró en la v7 tres efectos que se corrigen: no debe sobrescribir `button.tsx`; `cn` se importa de `@/lib/utils` y se quita el paquete `cn` si lo instala; los íconos de Hugeicons ya están |
 | `components/ui/accordion.tsx`, `button.tsx`, `alert.tsx`, `dialog.tsx` | Se usan sin editarlos. El botón blanco es `buttonVariants()` con clases de color, sin variante nueva |
-| `lib/lugares.ts` | **Cambia `getLugares()`**: devuelve los datos de PRD 3.4 también en producción, hasta el prompt de Registro (P15) |
+| `lib/lugares.ts` | `getLugares()` devuelve los datos de PRD 3.4 también en producción, hasta el prompt de Registro (P15). `Grupo` lleva el campo opcional `nota` (P14) |
 | `lib/fechas.ts` | Sin cambios |
 | `content/es/portada.ts`, `content/types.ts` | Se reescriben con el copy de P8 |
 | `content/es/ui.ts` | Suma «Inicio»; «Sobre UnivelMas» pasa a «Sobre nosotros» |
@@ -158,10 +161,10 @@ Es lo que el HTML no dice. Todo lo demás es la Versión C.
 ┌ MENÚ · transparente sobre el billboard, sólido al bajar ────────────────────┐
 │ univel+Academy  Inicio Método Temporadas Precio         Entrar [Ver clase demo]│
 ├ 1 BILLBOARD · radial noche a la derecha, degradado a negro a la izquierda ──┤
-│   ESTRENO · SERIE ORIGINAL   (verde)                                        │
-│   H1 Domina y avanza en hablar inglés, con clases en vivo en formato de serie.│
-│   [EN VIVO - 11 a 15 años] · 4 temporadas · Grupos de 8 [CC]                │
-│   $550.00 MXN al mes con IVA, congelado 12 meses. / Sin contratos           │
+│   [EN VIVO] [CC] · 4 temporadas                                             │
+│   H1 Habla inglés con clases en vivo en formato de serie                    │
+│   ESTRENO · MODALIDAD EN LÍNEA   (verde)                                    │
+│   Avanza episodio por episodio… / $500.00 MXN al mes… Sin contratos         │
 │   [▶ Ver clase demo] (blanco)  [ⓘ Más información] (card, borde blanco)     │
 ├ 2 TRÁILER · centrado ───────────────────────────────────────────────────────┤
 │   TRÁILER · 2:00 MIN · SUBTÍTULOS EN ESPAÑOL                                │
@@ -181,14 +184,15 @@ Es lo que el HTML no dice. Todo lo demás es la Versión C.
 ├ 5 MÉTODO #metodo ───────────────────────────────────────────────────────────┤
 │   h2 Cada semana, un episodio (cian) en tres partes · texto                 │
 │   [PARTE 1 DE 3 rosa][PARTE 2 DE 3 naranja][PARTE 3 DE 3 verde]             │
+│    Explicar · 3 renglones  Practicar · 3       Conectar · 2                 │
 │   ▌REGLAS▐ Lleva años de inglés. Hablarlo, todavía no. (franja card)        │
 │   [regla][regla][regla][regla] · Conoce el método completo →                │
 ├ 6 LOS PROTAGONISTAS DE ESTA SERIE · centrado ───────────────────────────────┤
-│   (En escena: Estudiantes · 60 min · Clases en vivo. │ ✓ ✓ ✓ )              │
-│   (Detrás de cámaras: Padres de familia · 30 min · … │ ✓ ✓ ✓ )              │
-├ 7 LA HERENCIA · radial noche a sangre, centrado · cita · ▬▬▬▬ · Hablar inglés.┤
+│   (En escena: Estudiantes · 4.5 horas · Clases en vivo │ ✓ ✓ ✓ )            │
+│   (Detrás de cámaras: Familia · 30 min · …             │ ✓ ✓ ✓ )            │
+├ 7 LA HERENCIA · radial noche, centrado · rueda como película · Hablar inglés ┤
 ├ 8 PLAN #precio · h2 «…todo incluido» (verde) │ tarjeta con borde blanco ─────┤
-├ 9 FUNCIONES DISPONIBLES · Quedan 7 lugares · leyenda │ [G1][G2][G3] ─────────┤
+├ 9 FUNCIONES DISPONIBLES · Quedan 4 lugares · leyenda │ [Grupo 1][Grupo 2] ───┤
 ├ 10 PREGUNTAS #preguntas · fondo card a sangre · la primera abierta ─────────┤
 ├ 11 CIERRE · «…vamos por un nivel más.» (cian) · bloque «¿Ya registraste?» ──┤
 │ ▬▬▬▬▬▬▬▬▬▬ franja de 4 colores a sangre, 24 px ▬▬▬▬▬▬▬▬▬▬                    │
@@ -197,10 +201,11 @@ Es lo que el HTML no dice. Todo lo demás es la Versión C.
 
 **El menú** es lo único que se aparta de la estructura: el HTML lo pone dentro del billboard y aquí es fijo, como en la v7. Arriba se ve igual que el HTML, transparente sobre el billboard, y al bajar se oscurece para que «Ver clase demo» siga a la mano.
 
-**Criterio 1 a 375 × 667:** menú 64 · `pt-8` 32 · rótulo 20 · `h1` en `text-4xl` (unos 5 renglones, ~190) · ficha (2 renglones, ~56) · precio y «Sin contratos» (~64) · huecos (48) ≈ **474 px**. Cabe, con margen. Se verifica con captura.
+**Criterio 1 a 375 × 667:** menú 64 · `pt-8` 32 · ficha (~28) · `h1` en `text-4xl` (unos 4 renglones, ~150) · rótulo (~20) · frase y renglón del precio (~84) · huecos (64) ≈ **442 px**. Cabe, con margen. El precio vive en el renglón chico, bajo la frase. Se verifica con captura.
 
 ### P2 · Marca: el + del logo (nivel B)
 
+- **El logo vive en `components/sections/logo.tsx`** porque lo usan el menú y el pie. El + conserva sus marcas `data-lado` y sólo el menú lo anima.
 - **En el menú**, como el HTML: «univel» en Space Grotesk `font-medium`, el + y «Academy» en Alan Sans `font-extrabold`, en `text-2xl`, enlazado a `/es` con `aria-label="UnivelMas Academy, inicio"`.
 - **El + es SVG en línea**, con la geometría del HTML tal cual: `viewBox="0 0 150 150"` y cuatro `rect` con `rx="14"`.
   - Arriba: `x=61 y=2 w=28 h=68`.
@@ -209,8 +214,9 @@ Es lo que el HTML no dice. Todo lo demás es la Versión C.
   - Abajo: `x=61 y=80 w=28 h=68`.
 
   Los colores van por clase, en ese orden (`fill-season-3`, `fill-season-1`, `fill-season-4`, `fill-season-2`), no en hex. Va en línea para animar cada barra (P7). `aria-hidden`.
-- **En el footer**, el mismo + a 16 px y «UnivelMas Academy» en `subtle-foreground`.
-- No nace componente: el + es una función local en `site-header.tsx` y otra en `site-footer.tsx` (P5).
+- **En el pie**, el mismo logo del menú, en `foreground`, a `text-xl` con el + en `size-5`: la misma proporción, de letra igual al +. El lector de pantalla lee «UnivelMas Academy» (pedido por Santiago: antes era el + chico con texto gris).
+- **Debajo de 360 px** (token `--breakpoint-xs`), el logo del menú baja a `text-sm` con el + en `size-4`; de 360 a 640 px, `text-base` con el + en `size-4.5`.
+- **Favicon, ícono de iPhone y logo del JSON-LD:** el + solo, con el archivo de Santiago (`public/icono.svg`, copiado a `app/icon.svg`, nivel B, no se edita). La imagen para compartir lleva el logo horizontal. Detalle en `prompts/seo.md`.
 
 ### P3 · Color, pieza por pieza (como la Versión C)
 
@@ -226,9 +232,12 @@ Es lo que el HTML no dice. Todo lo demás es la Versión C.
 | «Más información» y «Entrar» del acceso | `bg-card text-foreground`; «Más información» con borde `foreground` |
 | Títulos y cifras | `foreground` |
 | Texto de apoyo | `muted-foreground` |
-| Datos menores, rótulos, «Sin contratos», asientos ocupados | `subtle-foreground` |
-| En color de temporada (E2) | `text-season-3`: «Estreno · Serie original», «incluido» y la pastilla del plan (texto y borde). `text-season-1`: el recuadro «En vivo - 11 a 15 años» (texto y borde) y «historia». `text-season-4`: «episodio» y «nivel más». T1 a T4 en su color. Panel de temporada `bg-season-N` con texto `background`. Etiquetas de los pósters `bg-season-N` con texto `background` y el contorno del número en su color |
-| Ilustración | Mosaicos de «Continuar viendo» (cian, rosa, naranja, verde), avatar de Mr. Iggy (verde), barras de «La herencia», franja final y el + |
+| Datos menores, rótulos, renglón del precio en el billboard | `subtle-foreground` |
+| Asiento ocupado | Token `seat-taken` (`#626A7F`), aprobado por Santiago: mide 3.1:1 contra la tarjeta y 3.6:1 contra el fondo. Santiago propuso `#3A3F4B` (1.6:1) y pidió aclararlo hasta 3:1 |
+| Asiento libre | Sin relleno, borde de 2 px `foreground` |
+| En color de temporada (E2) | `text-season-3`: «Estreno · Modalidad en línea», «incluido» y la pastilla del plan (texto y borde). `text-season-1`: el recuadro «En vivo» (texto y borde) y «historia». `text-season-4`: «episodio» y «nivel más». T1 a T4 en su color. Panel de temporada `bg-season-N` con texto `background`. Etiquetas de los pósters `bg-season-N` con texto `background` y el contorno del número en su color |
+| Ilustración | Mosaicos de «Continuar viendo» (cian, rosa, naranja, verde), barras de «La herencia», franja final y el + |
+| Resaltador de «Hablar inglés» | Invierte `foreground` y `background`, como la pestaña activa de Temporadas; no usa color de marca |
 | `warning` | «Por ahora no hay grupos abiertos.» |
 | `success`, `destructive` | No aparecen |
 
@@ -252,12 +261,12 @@ Lo leído va al paso más cercano de Tailwind:
 | `h2` del contador | 56 px | `text-4xl` | `text-6xl` | `leading-none` |
 | `h2` de «La herencia» | 32 px | `text-2xl` | `text-3xl` | |
 | Cita de Wittgenstein | 52 px, 500 | `text-3xl` | `text-5xl` | Alan Sans `font-medium`, `max-w-4xl` |
-| «Hablar inglés.» | 88 px | `text-5xl` | `text-8xl` (96) | Alan Sans `font-extrabold` |
+| «Hablar inglés» | 88 px | `text-4xl`; `sm:text-5xl` | `text-8xl` (96) | Alan Sans `font-extrabold`. En celular angosto baja a `text-4xl` para que el resaltador quepa en un renglón |
 | Nombre en el panel | 72 px | `text-5xl` | `text-7xl` | `lang="en"` |
 | Códigos T1 a T4 | 34 px | `text-2xl` | `text-3xl` (30) | Alan Sans `font-extrabold` |
 | Números de los pósters | 220 px | `text-9xl` (128) | `text-cartel` | Contorno de 4 px (`.numero-contorno`), `aria-hidden` |
 | Cifras de protagonistas | 84 px | `text-6xl` | `text-7xl` | |
-| Precio del billboard | 22 px, 700 | `text-2xl` | `text-2xl` | |
+| Frase del billboard | 20 px | `text-lg` | `text-xl` | Debajo, el renglón del precio en `text-sm` |
 | Precio del plan | 52 px, 800 | `text-4xl` | `text-5xl` | |
 | `h3` | 20–24 px | `text-lg` | `text-xl`; reglas `text-2xl` | Alan Sans `font-bold` |
 | Rótulos en mayúsculas | 11–16 px, espaciado 2–3 px | `text-xs` | `text-sm` | `font-medium uppercase tracking-widest`; el texto se guarda en minúsculas |
@@ -265,7 +274,7 @@ Lo leído va al paso más cercano de Tailwind:
 | «Pero sin rumbo…» | 30 px, 500 | `text-xl` | `text-3xl` | |
 | Dentro de tarjetas | 15–18 px | `text-base` | `text-lg` | |
 | Datos menores | 13–14 px | `text-sm` | `text-sm` | |
-| Preguntas | 22 px, 500 | `text-lg` | `text-xl` | |
+| Preguntas | 22 px, 500 | `text-xl` | `text-2xl` | Pedido por Santiago: un paso arriba del HTML, para que no se pierdan con la respuesta (`text-base` / `text-lg`). Van en Alan Sans: el `AccordionTrigger` vive dentro de un `h3` y hereda la fuente de títulos |
 
 Un solo `h1`. Cada tramo abre con su `h2`. Temporadas, grupos, protagonistas y reglas usan `h3`. El bloque de acceso usa `h2` en el HTML y aquí también, en su propia sección.
 
@@ -276,11 +285,13 @@ Un archivo nuevo existe sólo si **lo usa más de una pantalla** o **necesita el
 | Archivo | Por qué |
 | --- | --- |
 | `site-header.tsx`, `site-footer.tsx` | Los usan las 5 pantallas |
+| `logo.tsx` | Lo usan el menú y el pie |
+| `pelicula.tsx` | Necesita el navegador (`IntersectionObserver`) |
 | `site-header-movil.tsx`, `menu-movil.tsx` | Necesitan el navegador |
 | `video-youtube.tsx` | Necesita el navegador; lo reusa Clase demo |
 | `components/ui/tabs.tsx` | Primitiva de shadcn. La página la compone directamente; el contenido de los 4 paneles se arma en el servidor |
 
-**Todo lo demás vive en `page.tsx`**, con funciones locales sin exportar para lo que se repite: mosaico (5), pestaña y panel (4), póster (3), regla (4), protagonista (2), renglón del plan (5), grupo (3) y asiento (8 por grupo).
+**Todo lo demás vive en `page.tsx`**, con funciones locales sin exportar para lo que se repite: mosaico (5), pestaña y panel (4), póster (3), regla (4), protagonista (2), renglón del plan (5), grupo (2), asiento (10 por grupo) y `Letras` (el título de la Herencia, letra por letra).
 
 ### P6 · Ilustraciones e íconos
 
@@ -292,36 +303,36 @@ Un archivo nuevo existe sólo si **lo usa más de una pantalla** o **necesita el
   - Palomita.
 
   El nombre exacto se confirma en el paquete; no se inventa.
-- **El motivo gigante del panel.** El HTML pone un «?» de 340 px al 14 % sólo en T1. Para T2 a T4 no dice nada, así que propongo **`motivo-1.svg` a `motivo-4.svg`**, nuevos y de nivel B. Van de un solo color `#0F0F0F`, con `viewBox 0 0 400 400` y trazos gruesos de esquinas redondeadas, sin texto ni animación dentro.
+- **El motivo gigante del panel.** El HTML pone un «?» de 340 px al 14 % sólo en T1; Santiago lo subió al 30 % (P10). Para T2 a T4 no dice nada, así que propongo **`motivo-1.svg` a `motivo-4.svg`**, nuevos y de nivel B. Van de un solo color `#0F0F0F`, con `viewBox 0 0 400 400` y trazos gruesos de esquinas redondeadas, sin texto ni animación dentro.
   - T1: el «?» del HTML.
   - T2: un pin de mapa.
   - T3: un libro abierto.
   - T4: una flecha que sube.
 
-  Van con `next/image` (`unoptimized`, `alt=""`), arriba a la derecha y al 14 %.
-- **Avatar de Mr. Iggy**: un círculo `season-3` de 18 px, como el HTML.
+  Van con `next/image` (`unoptimized`, `alt=""`), arriba a la derecha. La opacidad fija (30 %) va en una caja y la entrada (`animate-in fade-in slide-in-from-bottom-4`) en la imagen de adentro: si la animación tocara la misma opacidad, la ilustración desaparece al cambiar de pestaña o no se ve al cargar en algunos navegadores.
+- **Post de Mr. Iggy:** sin avatar ni color en «@mr.iggy» (Santiago los quitó).
 - Se borran los nueve `.svg` sin consumidor (sección 4).
 
 ### P7 · Movimiento: sólo en escritorio
 
-**Dónde corre.** Todo lo de esta sección corre desde `lg` (1024 px) y sólo si no hay movimiento reducido:
+**Dónde corre.** Todo lo de esta sección corre desde `lg` (1024 px) y sólo si no hay movimiento reducido, **salvo la Herencia** (E9, «La Película» abajo):
 
 ```css
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) { … }
 ```
 
-Lo ligado al scroll va además dentro de `@supports (animation-timeline: view())`. **En celular y tablet la página es estática.** Sólo se mueven el cambio de panel de Temporadas (un fundido de 200 ms) y el acordeón, que son respuesta a un toque. Así no se traba ni gasta batería.
+Lo ligado al scroll va además dentro de `@supports (animation-timeline: view())`. **En celular y tablet la página es estática.** Sólo se mueven la Herencia, el cambio de panel de Temporadas (un fundido de 200 ms) y el acordeón, que son respuesta a un toque. Así no se traba ni gasta batería.
 
 **La firma: la barra que se llena.** Las barras del + del logo, las de progreso de «Continuar viendo», las cuatro de «La herencia» y la franja final se llenan. Es el lenguaje del progreso de una plataforma y el del logo a la vez, y cuenta el año: de cero a avanzar.
 
 **Reglas:**
 
-1. **Sólo CSS**, en `app/globals.css`, más `tw-animate-css`, que ya está instalado. Sin librerías ni JS.
-2. **Sólo `transform` y `opacity`.** Desplazamientos de 16 a 48 px, escala máxima 1.05, `ease-out`, sin rebotes.
+1. **Sólo CSS**, en `app/globals.css`, más `tw-animate-css`, que ya está instalado. Sin librerías. El único JS es el de `pelicula.tsx`, que sólo pone una marca.
+2. **Sólo `transform` y `opacity`**, salvo las dos excepciones de la Película. Desplazamientos de 16 a 48 px, escala máxima 1.05, `ease-out`, sin rebotes.
 3. **El `h1` no se anima** (LCP).
 4. **Mejora progresiva.** El estado inicial vive **sólo** dentro de los `@keyframes`, con `animation-fill-mode: both`. Sin soporte (Firefox), en celular o con movimiento reducido, todo se ve completo y quieto: nada empieza oculto.
 5. **Nunca `overflow-hidden`** en un ancestro de algo animado con `view()`. Para recortar se usa `overflow-clip`.
-6. **Sin presión falsa.** Los asientos, «Quedan N lugares» y «Quedan N de 8» no se animan (AGENTS §1).
+6. **Sin presión falsa.** Los asientos, «Quedan N lugares» y «Quedan N de 10» no se animan (AGENTS §1).
 7. **Hover y foco**, en todos los anchos: 150 ms, con `motion-reduce:transition-none`.
 
 **Qué se mueve en cada tramo (escritorio):**
@@ -330,13 +341,13 @@ Lo ligado al scroll va además dentro de `@supports (animation-timeline: view())
 | --- | --- | --- |
 | Menú | Se oscurece al bajar | `scroll()`, como la v7 (en todos los anchos; con movimiento reducido o sin soporte, sólido siempre) |
 | Logo | **El + se arma al cargar**: cada barra entra desde su lado | `translate` de 24 px a 0 y `opacity`, 500 ms, escalón de 60 ms, una vez |
-| 1 Billboard | El resplandor noche respira. El rótulo, la ficha, el precio y los botones entran escalonados; el `h1` ya está | Resplandor: capa `aria-hidden`, `scale` 1 → 1.05 y `opacity` 0.85 → 1, 12 s, ida y vuelta. Entrada: `translateY(16px)` y `opacity`, 400 ms, escalón de 80 ms por `--i` |
+| 1 Billboard | El resplandor noche respira. La ficha (escalón 0), el rótulo (1), la frase con el precio (2) y los botones (3) entran escalonados; el `h1` ya está | Resplandor: capa `aria-hidden`, `scale` 1 → 1.05 y `opacity` 0.85 → 1, 12 s, ida y vuelta. Entrada: `translateY(16px)` y `opacity`, 400 ms, escalón de 80 ms por `--i` |
 | 2 Tráiler | El video sube al llegar; el círculo de reproducir crece con mouse o foco | `translateY(32px)` y `opacity` en `entry`. Hover: `scale-110`, 150 ms |
 | 3 Su tiempo | **Firma:** los mosaicos entran en cascada, sus barras se llenan una tras otra, el mosaico «?» llega al final y la frase entra con un fundido | Mosaicos: `translateY(24px)` y `opacity` por `--i`. Barras: `scaleX` 0 → 1 desde la izquierda, con `animation-range` desplazado por `--i`. Frase: `opacity` sola. Hover del mosaico: `-translate-y-1` |
 | 4 Temporadas | La lista entra escalonada; el panel cambia con un fundido y el motivo sube | Lista: `translateY(16px)` y `opacity` por `--i`. Panel: `animate-in fade-in` de `tw-animate-css`; motivo `slide-in-from-bottom-4`, 300 ms |
-| 5 Método | Los pósters entran en cascada; el número gigante va más lento que el póster (paralaje); en el post de Mr. Iggy una raya tacha «are» y aparece «is»; las reglas entran escalonadas | Pósters: `translateY(32px)` y `opacity` por `--i`. Número: `translateY(24px)` → `translateY(-24px)` en `cover`, dentro de un póster `overflow-clip`. Raya: pseudoelemento con `scaleX` 0 → 1 y luego `opacity` de «is». Hover del póster: `-translate-y-1` |
+| 5 Método | Los pósters entran en cascada; el número gigante va más lento que el póster (paralaje); en el post de Mr. Iggy una raya tacha «are» y aparece «is»; las reglas entran escalonadas | Pósters: `translateY(32px)` y `opacity` por `--i`. Número: `translateY(24px)` → `translateY(-24px)` en `cover`, dentro de un póster `overflow-clip`. Raya: pseudoelemento con `scaleX` 0 → 1 y luego `opacity` de «is»; los dos terminan en `cover 8–22 %`, para que el «is» no se vea como un hueco negro mientras la tarjeta va abajo de la pantalla. Hover del póster: `-translate-y-1` |
 | 6 Protagonistas | Las dos filas entran desde lados opuestos | `translateX(-48px)` y `translateX(48px)`, con `opacity`, en `entry` |
-| 7 La herencia | **Firma:** las cuatro barras se llenan una tras otra; luego sube «Hablar inglés.» | Barras: `scaleX` 0 → 1 por `--i`. Remate: `translateY(16px)` y `opacity` |
+| 7 La herencia | **Rueda como apertura de película**, en todos los anchos | Ver «La Película», abajo |
 | 8 Plan | La tarjeta sube y sus renglones aparecen uno tras otro | `translateY(24px)` y `opacity`; renglones con `opacity` por `--i` |
 | 9 Contador | Sólo un fundido de las tarjetas (regla 6) | `opacity` en `entry` |
 | 10 Preguntas | El acordeón de shadcn | El suyo |
@@ -356,6 +367,26 @@ Lo ligado al scroll va además dentro de `@supports (animation-timeline: view())
 
 Los px de desplazamiento viven ahí: son movimiento, no espaciado.
 
+**La Película (Herencia, E9).** Aprobada por Santiago. `components/sections/pelicula.tsx` (`'use client'`, menos de 1 KB) envuelve la sección y sólo pone `data-pelicula` con un `IntersectionObserver`:
+- `lista` mientras la sección está fuera de la pantalla: las tomas esperan a oscuras.
+- `rueda` al entrar el 15 % de la sección: corre la secuencia.
+- De nuevo `lista` cuando sale por completo, para que la siguiente entrada vuelva a rodar.
+
+La secuencia vive en `globals.css`, bloque «Película», y dura unos 7.4 s. **Arranca sin espera** (pedido por Santiago: en la primera visita, quien baja rápido no alcanzaba a ver el texto); el ritmo de cada toma no se toca:
+
+| Momento | Toma | Cómo |
+| --- | --- | --- |
+| 0 – 0.8 s | La escena aparece desde el negro | Velo `background` de `opacity` 1 → 0 |
+| 0 s | El título rueda letra por letra, como tablero | 500 ms por letra, cada 35 ms. El lector de pantalla lee la frase completa (`sr-only`) |
+| 1.0 s | La voz en off («Alguna vez escuché esta frase:») | `funde`, 600 ms |
+| 1.6 s | La cita pasa de borrosa a nítida | `filter: blur(12px)` → 0, 1.4 s. Excepción a «sólo transform y opacity» |
+| 3.0 s | Las cuatro barras se llenan | 500 ms, cada 150 ms |
+| 3.8 s | Los renglones, como subtítulos | 600 ms, cada 0.6 s |
+| 5.6 s | «Hablar inglés» entra | `scale` 1.12 → 1 y `opacity`, 900 ms |
+| 6.6 s | El resaltador lo barre de izquierda a derecha | `clip-path`, 800 ms. Es una copia invertida encima: cada letra cambia de color cuando el trazo la alcanza. Otra excepción |
+
+Sin JS o con movimiento reducido no hay marca y todo se ve quieto, ya resaltado. Si la sección ya está a la vista al cargar, se queda quieta hasta que salga. Se descartaron las franjas de formato panorámico: sobre el fondo casi negro no se distinguían. Si deja de convencer, la alternativa acordada es Motion (sin Magic UI).
+
 ### P8 · Copy, texto por texto
 
 Los textos de la Versión C se copian letra por letra. Donde el HTML deja marcador, el texto sale del PRD. Todo vive en `content/es/portada.ts` y `content/es/ui.ts`, nunca en JSX. Las palabras en color (E2) se guardan como partes separadas del texto, no como HTML.
@@ -373,10 +404,11 @@ Los textos de la Versión C se copian letra por letra. Donde el HTML deja marcad
 
 | Pieza | Texto |
 | --- | --- |
-| Rótulo | «Estreno · Serie original» |
-| `h1` | «Domina y avanza en hablar inglés, con clases en vivo en formato de serie.» |
-| Ficha | Recuadro «En vivo - 11 a 15 años» · «4 temporadas» · «Grupos de 8» · recuadro «CC» (nombre accesible: «Con subtítulos») |
-| Precio | «$550.00 MXN» y «al mes con IVA, congelado 12 meses.»; debajo, «Sin contratos» |
+| Ficha, arriba del `h1` | Recuadro «En vivo» · recuadro «CC» (nombre accesible: «Con subtítulos») · «4 temporadas» |
+| `h1` | «Habla inglés con clases en vivo en formato de serie» |
+| Rótulo, debajo del `h1` | «Estreno · Modalidad en línea» |
+| Frase | «Avanza episodio por episodio mientras practicas conversación real» |
+| Renglón chico | «$500.00 MXN al mes con IVA incluido, congelado por 12 meses. Sin contratos». Se arma con la constante `PRECIO`, para que no se desincronice del plan |
 | Botones | «Ver clase demo» (ícono de reproducir) · «Más información» (ícono de información) → `#metodo` |
 
 **2 · Tráiler**
@@ -395,9 +427,9 @@ Los textos de la Versión C se copian letra por letra. Donde el HTML deja marcad
 | Pieza | Texto |
 | --- | --- |
 | `h2` | «¿A dónde se va su tiempo?» |
-| Renglones | «Tienen tiempo para su serie favorita.» / «Para jugar, para el deporte, para dibujar.» / «Es fantástico.» |
+| Renglones | «Tienen tiempo para su serie favorita.» / «Para jugar, el deporte y dibujar.» / «Es fantástico.» |
 | Fila | «Continuar viendo» y, a la derecha, «Su semana» |
-| Mosaicos | «Su serie favorita» · «Jugar» · «El deporte» · «Dibujar» · «¿Y el resto del tiempo?». Las barras (92, 78, 60 y 45 %) son ilustración y no llevan número |
+| Mosaicos | «Su serie favorita» · «Jugar» · «Deporte» · «Dibujar» · «¿El resto del tiempo?». Las barras (92, 78, 60 y 45 %) son ilustración y no llevan número |
 | Frase | «Pero sin rumbo, ese tiempo se va frente a una pantalla.» / «Y no sabemos cómo aprovecharlo.» |
 
 **4 · Temporadas** (`id="temporadas"`)
@@ -405,9 +437,10 @@ Los textos de la Versión C se copian letra por letra. Donde el HTML deja marcad
 | Pieza | Texto |
 | --- | --- |
 | `h2` | «Un año, cuatro temporadas» |
-| Entrada | «Cada temporada es una historia de 12 semanas. Y termina cuando tu hijo presenta su propio proyecto.» |
-| Pestañas | «T1» «Who am I?» «Se presenta y habla de sí mismo.» · «T2» «My world» «Habla de su rutina y de su mundo.» · «T3» «My stories» «Cuenta lo que hizo.» · «T4» «My future» «Hace planes.». Las no elegidas suman «Proyecto: …», como el HTML |
-| Panel | «Temporada N · 12 semanas» · el nombre · «Qué logra» + el logro · «Proyecto» + «Un video de 1 minuto, “Meet me”.» / «Un tour en video por un lugar de su ciudad.» / «Una historia de 2 minutos.» / «Una presentación final con todo lo aprendido.» |
+| Entrada | «Cada temporada es una historia de 12 semanas (3 meses). Termina cuando tu hijo presenta su propio proyecto.» |
+| Pestañas | «T1» «Who am I?» · «T2» «My world» · «T3» «My stories» · «T4» «My future». Desde `md`, cada una suma su frase para antojar (P10) |
+| Frases para antojar (de los temas de `docs/funcionamiento.md` 4) | T1 «Las primeras frases que dice sin pensarlo dos veces.» · T2 «Lo que hace cada día, lo que sabe hacer, lo que le gustaría.» · T3 «El partido, el viaje, lo que pasó el fin de semana. Ahora lo cuenta en inglés.» · T4 «Qué quiere ser y a dónde quiere ir. Compara, decide y lo dice en inglés.» |
+| Panel | «Temporada N · 12 semanas» · el nombre · «Qué logra» + «Se presenta y habla de sí mismo.» / «Habla de su rutina y de su mundo.» / «Cuenta lo que hizo.» / «Hace planes.» · «Proyecto» + «Un video fantástico, “Meet me”.» / «Un tour en video por un lugar que le gusta enseñar.» / «Una historia increíble.» / «Una presentación final.» |
 | Enlace | «Conoce las 4 temporadas →» → `"#"` |
 
 **5 · Método** (`id="metodo"`)
@@ -415,10 +448,12 @@ Los textos de la Versión C se copian letra por letra. Donde el HTML deja marcad
 | Pieza | Texto |
 | --- | --- |
 | `h2` | «Cada semana, un **episodio** en tres partes» |
-| Entrada | «Aquí el inglés se vive por temporadas. Y no lo hacen solos. Van en grupo, con chicos y chicas de su edad.» |
+| Entrada | «Aquí el inglés se vive por temporadas. Y no lo hacen solos. Van en grupo, con estudiantes de su edad.» |
+| Nombre accesible de la fila (propuesta) | «Las tres partes de un episodio» |
 | Etiquetas | «Parte 1 de 3» · «Parte 2 de 3» · «Parte 3 de 3» |
-| Muestras (`lang="en"`) | Post: «Mr. Iggy», «@mr.iggy», «She <del>are</del> <ins>is</ins> my best friend #friends» · «I'm ___ from Mérida.» · «Show and tell» y «I'm Luis. I'm a gamer.» |
-| Nombre accesible de cada póster (propuesta) | «Parte 1 de 3: corregir un post en inglés» · «Parte 2 de 3: completar una frase» · «Parte 3 de 3: presentarse al grupo». El número gigante es `aria-hidden` y algo tiene que decir de qué trata cada parte |
+| Muestras (`lang="en"`), elegidas por Santiago | Rótulos «Fix it», «Roleplay» y «Show and tell». Post: «Mr. Iggy», «@mr.iggy», «She <del>are</del> <ins>is</ins> my best #friend». Roleplay, una frase por renglón: «I’m ___ from Mérida.» y «I ___ video games.» (la segunda es propuesta). Show and tell: «I’m Luis.» / «I’m a gamer.» |
+| Debajo de cada póster (`h3` y renglones) | «Explicar»: «Empieza el episodio, con un diálogo.» / «Aprende algo nuevo, paso a paso.» / «Y domina poco a poco el lenguaje.» · «Practicar»: «Participan en equipo por pares.» / «Automatizan lo que aprendieron.» / «Y mejoran su pronunciación.» · «Conectar»: «Habla de lo que le gusta... anime, música, videojuegos o deportes.» / «Y demuestra lo que ha aprendido.» |
+| Nombre accesible de cada póster | «Parte 1 de 3: explicar. Ejemplo: corregir un post» · «Parte 2 de 3: practicar. Ejemplo: roleplay» · «Parte 3 de 3: conectar. Ejemplo: show and tell» |
 | Recuadro | «Reglas» |
 | `h3` | «Lleva años de inglés. Hablarlo, todavía no.» |
 | Bajada | «Por eso, cuatro reglas que no cambian:» |
@@ -430,10 +465,10 @@ Los textos de la Versión C se copian letra por letra. Donde el HTML deja marcad
 | Pieza | Texto |
 | --- | --- |
 | `h2` | «Los protagonistas de esta serie» |
-| Fila 1 | «En escena: Estudiantes» · «60 min» · «Clases en vivo.» · «Habla en cada clase, sin excepción.» / «Un proyecto al cerrar cada temporada.» / «Practica en casa, a su ritmo.» |
-| Fila 2 | «Detrás de cámaras: Padres de familia» · «30 min» · «A la semana. No necesitas saber inglés.» · «Lo ves presentar al cerrar cada temporada.» / «Sabes qué pasa cada semana.» / «Cada mes, sabes cómo va.» |
+| Fila 1 | «En escena: Estudiantes» · «4.5 horas» · «Clases en vivo» · «Habla en cada clase, sin excepción.» / «Practica en casa, a su propio ritmo.» / «Un proyecto al cerrar cada temporada.» |
+| Fila 2 | «Detrás de cámaras: Familia» · «30 min» · «No necesitas saber inglés» · «Sabes qué pasa en cada semana.» / «Mes a mes, sabes cómo avanzamos.» / «Los ves mejorar al cerrar cada temporada.» |
 
-Las palomitas son íconos `aria-hidden`, no el carácter «✓».
+«4.5 horas» son las 3 clases de 90 minutos de cada semana (PRD 3.4). Las palomitas son íconos `aria-hidden`, no el carácter «✓».
 
 **7 · La herencia**
 
@@ -441,9 +476,9 @@ Las palomitas son íconos `aria-hidden`, no el carácter «✓».
 | --- | --- |
 | `h2` | «Una herencia que abre puertas» |
 | Entrada | «Alguna vez escuché esta frase:» |
-| Cita (`blockquote`) | «Los límites de tu lenguaje son los límites de tu mundo». |
-| Renglones | «Todos queremos dejarles algo.» / «No hablo de una casa ni de dinero.» / «Hablo de algo que nadie les puede quitar.» |
-| Remate | «Hablar inglés.» |
+| Cita (`blockquote`) | «Los límites de tu lenguaje son los límites de tu mundo» |
+| Renglones | «Todos queremos dejarles algo» / «No solamente desde lo espiritual y material» / «Hablo de algo que nadie les puede quitar» |
+| Remate | «Hablar inglés» |
 
 **8 · Plan** (`id="precio"`)
 
@@ -451,8 +486,8 @@ Las palomitas son íconos `aria-hidden`, no el carácter «✓».
 | --- | --- |
 | `h2` | «Un solo plan, todo **incluido**» |
 | Frase | «Clases en vivo, no videos grabados.» |
-| Tarjeta | «Plan mensual» · «$550.00 MXN» · «al mes con IVA, congelado 12 meses» · pastilla «Menos de $50.00 MXN por clase» |
-| Renglones | «Clases en vivo» → «12 al mes» · «Grupo» → «Máximo 8 estudiantes» · «Reporte mensual» → «Incluido» · «Evaluación al final de cada temporada» → «Incluido» · «Guías para practicar en casa» → «Incluido» |
+| Tarjeta | «Plan mensual» · «$500.00 MXN» · «Al mes con IVA incluido, congelado 12 meses» · pastilla «Menos de $30.00 MXN por hora de clase» ($500 ÷ 18 = $27.78) |
+| Renglones | «Clases en vivo» → «18 horas al mes» · «Grupo» → «Máximo 10 estudiantes» · «Reporte mensual» → «Incluido» · «Evaluación al final de cada temporada» → «Incluido» · «Guías para practicar en casa» → «Incluido» |
 | Pie | «Sin contratos: dejas de pagar cuando quieras.» |
 
 **9 · Contador**
@@ -460,24 +495,24 @@ Las palomitas son íconos `aria-hidden`, no el carácter «✓».
 | Pieza | Texto |
 | --- | --- |
 | Rótulo | «Funciones disponibles» |
-| `h2` | «Quedan 7 lugares» · «Queda 1 lugar» (propuesta) · «Quedan 0 lugares». Sin grupos: «Horarios» |
-| Bajada | «Grupos de 8 personas.» |
+| `h2` | «Quedan 4 lugares» · «Queda 1 lugar» (propuesta) · «Quedan 0 lugares». Sin grupos: «Horarios» |
+| Bajada | «Grupos de 10 estudiantes.» |
 | Leyenda | «Ocupado» · «Libre» |
-| Tarjeta | `h3` «Grupo N» · días · horario · «Pantalla» · «Quedan N de 8». Los datos salen de `getLugares()`, no del HTML: el Grupo 3 dice «sábados», como el PRD |
+| Tarjeta | `h3` «Grupo N» · días · horario · nota, si la trae · «Pantalla» · «Quedan N de 10». Los datos salen de `getLugares()`, no del HTML |
 | Sin grupos | «Por ahora no hay grupos abiertos.» (PRD 6.3) |
 
-**10 · Preguntas** (`id="preguntas"`): `h2` «Preguntas frecuentes» y las 6 de PRD 3.2, letra por letra. Los marcadores «[Pregunta N de PRD 3.2]» del HTML se sustituyen por las reales.
+**10 · Preguntas** (`id="preguntas"`): `h2` «Preguntas frecuentes» y las 6 de PRD 3.2, letra por letra, con «¿Qué equipo necesita?» primero (E8). Desviación de Santiago: «¿Qué pasa si mi hijo falta?» dice «quedan guardados» en lugar de «quedan en Classroom».
 
 **11 · Cierre y acceso**
 
 | Pieza | Texto |
 | --- | --- |
 | `h2` | «Si crees que puedes hacer un poco más… vamos por un **nivel más**.» |
-| `h2` del acceso | «¿Ya registraste?» |
-| Línea | «Entra para ver su lugar y lo que sigue.» |
+| `h2` del acceso | «¿Ya te registraste?» |
+| Línea | «Entra para apartar o confirmar tu lugar y ver lo que sigue.» |
 | Botón | «Entrar» → `"#"` |
 
-**Footer** (`content/es/ui.ts`): «UnivelMas Academy»; «Sobre nosotros» con «Un programa de inglés en línea, con clases en vivo, para chicos y chicas de 11 a 15 años. Lo creó Santiago, un papá cuyos hijos aprendieron inglés con este método.»; «UnivelMas en Facebook / Instagram / YouTube»; «Método» · «Temporadas» · «Precio» · «Preguntas frecuentes» · «Aviso de privacidad» (`"#"`).
+**Pie** (`content/es/ui.ts`): el logo (P2); «Sobre nosotros» con «Un programa de inglés en línea, con clases en vivo. Lo creó Santiago, un papá cuyos hijos aprendieron inglés con este método y concepto.»; «UnivelMas en Facebook / Instagram / YouTube»; «Método» · «Temporadas» · «Precio» · «Preguntas frecuentes» · «Aviso de privacidad» (`"#"`). Debajo de 360 px el botón del menú dice «Clase demo» (`ctaCorto`).
 
 ### P9 · Su tiempo (tramo 3)
 
@@ -492,14 +527,15 @@ Las palomitas son íconos `aria-hidden`, no el carácter «✓».
 
 ### P10 · Temporadas (tramo 4)
 
-- **Pestañas de shadcn** (`npx shadcn@latest add tabs`, Base UI). **Justificación** (AGENTS §4): `Tabs` no está en la lista de PRD 3.1, pero es la primitiva del sistema para este patrón. Trae de fábrica el teclado (flechas, Inicio, Fin) y la semántica (`tablist`, `tab`, `tabpanel`). PRD v3.3 la suma a la lista. Arranca en T1 (`defaultValue="t1"`).
+- **Pestañas de shadcn** (`npx shadcn@latest add tabs`, Base UI). **Justificación** (AGENTS §4): `Tabs` no está en la lista de PRD 3.1, pero es la primitiva del sistema para este patrón. Trae de fábrica el teclado (flechas, Inicio, Fin) y la semántica (`tablist`, `tab`, `tabpanel`). PRD v3.3 la sumó a la lista. Arranca en T1 (`defaultValue="t1"`).
 - **La pestaña** (`TabsTrigger`, `rounded-xl`, `p-5`):
-  - **Sin elegir:** fondo `background` al 55 % sobre la sección `card`. El código en su color de temporada, el nombre como `h3` (`lang="en"`), el logro en `muted-foreground` y «Proyecto: …» en `subtle-foreground`.
-  - **Elegida:** fondo `foreground`, nombre y logro en `background`, el código sigue en su color, se oculta «Proyecto: …» (`group-data-[selected]:hidden`) y aparece un chevron `aria-hidden`. Igual que el HTML.
+  - **Sin elegir:** fondo `background` al 55 % sobre la sección `card`. El código en su color de temporada, el nombre (`<span lang="en">`: un botón sólo admite contenido de frase; el `h3` está en el panel) y, desde `md`, la frase para antojar en `subtle-foreground`.
+  - **Elegida:** fondo `foreground`, nombre y frase en `background`, el código sigue en su color y aparece un chevron `aria-hidden`. Al pasar el mouse se queda blanca: `data-active:hover:bg-foreground` y `data-active:hover:*` para el texto, porque el `hover:text-foreground` de la pestaña base de shadcn dejaba blanco sobre blanco.
+  - **Diferencia con el HTML, aprobada por Santiago:** la pestaña lleva la frase para antojar en lugar de «Qué logra» y «Proyecto», que repetían el panel. En celular la frase no se ve.
 - **El panel** (`TabsContent`, `rounded-2xl`, `overflow-clip`, fondo `background`):
-  - Arriba, un área de `min-h-72` en `bg-season-N` con texto `background`: el rótulo, el nombre en grande y el motivo al 14 % arriba a la derecha.
+  - Arriba, un área de `min-h-72` en `bg-season-N` con texto `background`: el rótulo, el nombre en grande y el motivo al 30 % arriba a la derecha (Santiago subió el 14 % de la Versión C).
   - Debajo, «Qué logra» y «Proyecto» en dos columnas que se apilan si no caben.
-- Columnas `1fr / 1.5fr` desde `md`, con la lista en vertical (`orientation="vertical"`).
+- Columnas `1fr / 1.5fr` desde `md`. La orientación de `Tabs` es horizontal en todos los anchos (flechas izquierda y derecha), porque no puede cambiar por ancho sin JS; en escritorio la lista se ve vertical.
 
 ### P11 · Método (tramo 5)
 
@@ -507,23 +543,24 @@ Las palomitas son íconos `aria-hidden`, no el carácter «✓».
   - Arriba, la etiqueta «Parte N de 3» en `bg-season-N` con texto `background` (`rounded-sm`).
   - En medio, el número con contorno `season-N`, que se sale un poco por la derecha.
   - Abajo, la muestra en una tarjeta `card` `rounded-lg`.
-- **Muestras:** Mr. Iggy con `<del>` en `subtle-foreground` e `<ins>`. El hueco de «I'm ___ from Mérida.» es una línea punteada `subtle-foreground`.
+- **Muestras:** las tres llevan rótulo en inglés y el mismo alto mínimo (`min-h-28`), para que el número del póster no cambie de altura. Mr. Iggy con `<del>` en `subtle-foreground` e `<ins>`. Los huecos del roleplay son líneas punteadas `subtle-foreground` de `w-6`; cada frase va en su renglón, sin partirse, y bajo 360 px la letra baja a `text-sm` para que quepa a 320. La caja de la muestra es `relative`, para que el `sr-only` del hueco no se ubique contra la página y provoque scroll horizontal.
+- **Debajo de cada póster** (agregado por Santiago; faltaba en su HTML): el `h3` y sus renglones en `text-subtle-foreground`. En celular van dentro de la fila deslizable, con su póster, y se leen como párrafo corrido; desde `md`, un renglón por frase.
 - **Reglas:** franja `card` con el recuadro «Reglas» (borde 2 px `foreground`, `aria-hidden`), el `h3` y la bajada. Debajo, 4 tarjetas `card` `rounded-2xl` con ícono y texto.
 
 ### P12 · Responsive: estructura en cada ancho
 
 | Tramo | 375 (celular) | 768 (tablet) | 1440 (escritorio, = HTML) |
 | --- | --- | --- | --- |
-| Menú | Marca, «Ver clase demo» chico y ≡. El Dialog lleva Inicio, Método, Temporadas, Precio y «Entrar» | Igual que celular | Enlaces, «Entrar» y botón |
+| Menú | Marca, «Ver clase demo» chico y ≡. El Dialog lleva Inicio, Método, Temporadas, Precio y «Entrar». Debajo de `sm`: «Ver clase demo» con `px-2.5`, huecos `gap-3` y `gap-1`, y el ≡ con `-mr-2.5` (el ícono se alinea con el margen y el área táctil sigue en 44 px). Debajo de 360 px, «Clase demo» y logo en `text-sm` (P2) | Igual que celular | Enlaces, «Entrar» y botón |
 | 1 Billboard | Todo apilado a la izquierda; la ficha en dos renglones; botones a ancho completo, uno sobre otro (PRD 3.1). El resplandor se centra arriba | Botones lado a lado | `min-h-[85svh]`, texto en `max-w-2xl`, resplandor a la derecha |
 | 2 Tráiler | Centrado; video a todo el ancho, `rounded-2xl`; círculo de 56 px y su texto abajo | Círculo de 72 px | Círculo de 84 px, `rounded-4xl` |
 | 3 Su tiempo | `h2` y renglones apilados. **La fila se desliza con el dedo**: mosaicos al 60 % del ancho, `snap-x` | Mosaicos al 30 % | 5 columnas |
 | 4 Temporadas | **Pestañas en una fila deslizable** arriba (código y nombre; sin logro ni proyecto) y el panel debajo, a todo el ancho | Lista vertical y panel en dos columnas | Igual |
 | 5 Método | **Pósters en una fila deslizable** (al 75 %); la franja de reglas apilada; reglas en 1 columna | Pósters en 3 columnas; reglas en 2 | Reglas en 4 |
 | 6 Protagonistas | Cada fila apilada: `h3`, cifra, frase y lista; `rounded-3xl`, `p-6` | Dos columnas dentro de cada fila | `rounded-[3rem]`, `px-12 py-9` |
-| 7 Herencia | `py-16`; cita en `text-3xl`; barras de 40 px | — | `py-32`; barras de 56 px |
+| 7 Herencia | `py-16`; cita en `text-3xl`; barras de 40 px; «Hablar inglés» en `text-4xl` (`sm:text-5xl`) | — | `py-32`; barras de 56 px |
 | 8 Plan | `h2` arriba y tarjeta a todo el ancho | Igual | Dos columnas: texto y tarjeta (`max-w-lg`) |
-| 9 Contador | Leyenda bajo el `h2`; tarjetas apiladas | 3 columnas | 3 columnas, leyenda a la derecha |
+| 9 Contador | Leyenda bajo el `h2`; tarjetas apiladas; asientos `aspect-6/5` | 2 columnas que comparten filas (`grid-rows-subgrid`); asientos `aspect-3/2` desde `sm` | 2 columnas, leyenda a la derecha |
 | 10 Preguntas | A todo el ancho | — | — |
 | 11 Cierre | Frase en `text-4xl`; acceso apilado, «Entrar» a ancho completo | Acceso en un renglón | — |
 | Footer | Apilado | — | — |
@@ -551,17 +588,28 @@ Las palomitas son íconos `aria-hidden`, no el carácter «✓».
   - Todo objetivo táctil mide al menos 44 px.
 - **Acordeón:** el de shadcn, con la primera abierta (`defaultValue`) y varias abiertas a la vez. Ícono + / −.
 - Las palabras en color siguen siendo texto normal dentro de su título: el lector de pantalla lee la frase completa.
+- **Desplazamiento suave sin sube y baja al recargar.** El `scroll-behavior: smooth` de `html` sólo aplica con el foco dentro de la página o con el puntero sobre un ancla (`html:focus-within`, `html:has(a[href*="#"]:hover)`): los enlaces bajan suave, también en Safari, y al recargar el navegador regresa a su posición de golpe.
 
 ### P14 · Contador (tramo 9)
 
-- **Encabezado:** a la izquierda el rótulo, el `h2` y la bajada; a la derecha, desde `md`, la leyenda (asiento ocupado `subtle-foreground`, libre `foreground`).
-- **Tres tarjetas** `card`, `rounded-2xl`, `p-6`:
-  - Arriba, el `h3` y los días a la izquierda, y el horario a la derecha en una pastilla con borde `foreground` (`rounded-sm`).
-  - En medio, `aria-hidden`, la «pantalla»: un arco de 3 px en `subtle-foreground` con el rótulo «Pantalla» en `muted-foreground`. Debajo, los 8 asientos en una rejilla de 4 × 2, de `size-7` con `rounded-t-md rounded-b-sm`.
-  - Abajo, centrado y en `font-bold`, «Quedan N de 8».
-- **Sólo neutros** (criterio 5). Primero los ocupados y al final los libres.
+**Los grupos** (PRD 3.4 y 3.6). Dos grupos de 10, con 3 clases de 90 minutos por semana:
+
+| Grupo | Días | Horario | Nota | Semilla |
+| --- | --- | --- | --- | --- |
+| Grupo 1 | lunes, miércoles y viernes | 7:00 a 8:30 pm | — | 9 de 10 ocupados |
+| Grupo 2 | martes, jueves y sábados | 7:00 a 8:30 pm | «Sábados de 10:00 a 11:30 am» | 7 de 10 ocupados |
+
+Total: 1 + 3 = 4. El sábado del Grupo 2 tiene otra hora; para no cambiar el diseño de la tarjeta, la pastilla lleva una sola hora y el sábado va como nota. `Grupo` suma el campo opcional `nota` (`lib/lugares.ts`) y el PRD 3.6 la columna `nota` en `grupos`.
+
+- **Encabezado:** a la izquierda el rótulo, el `h2` y la bajada; a la derecha, desde `md`, la leyenda (asientos chicos de `h-4.5 w-5`).
+- **Tarjetas** `card`, `rounded-2xl`, `p-6`, en una columna en celular y en 2 desde `md` (pedido por Santiago: con dos grupos, 3 columnas dejaban un hueco). Desde `md` cada tarjeta ocupa 3 filas de la rejilla y las comparte con la otra (`md:row-span-3 md:grid md:grid-rows-subgrid`): así los asientos y «Quedan N de 10» quedan a la misma altura aunque sólo el Grupo 2 tenga nota.
+  - **Arriba:** el `h3` y los días a la izquierda, y el horario a la derecha en una pastilla con borde `foreground` (`rounded-sm`, `whitespace-nowrap`). Si hay nota, va debajo a todo el ancho, en `text-sm muted-foreground`, para que quepa en un renglón desde 320 px.
+  - **En medio**, `aria-hidden`, la «pantalla»: un arco de 3 px en `subtle-foreground` con el rótulo «Pantalla» en `muted-foreground`.
+  - **La sala premium** (pedido por Santiago): los 10 asientos en `grid-cols-5`, a todo el ancho de la tarjeta, con `gap-x-3 lg:gap-x-4` y `gap-y-4 sm:gap-y-5`. Cada asiento es `w-full rounded-t-xl rounded-b-md`, casi cuadrado en celular (`aspect-6/5`) y más ancho que alto desde `sm` (`aspect-3/2`). Miden unos 35 × 29 px a 320, 50 × 33 a 768 y 85 × 57 a 1440.
+  - **Abajo**, centrado y en `font-bold`, «Quedan N de 10».
+- **Sólo neutros** (criterio 5): ocupado `bg-seat-taken`, libre con borde de 2 px `foreground` (P3). Primero los ocupados y al final los libres.
 - **Variantes explícitas:** `{ tipo: "con-grupos"; grupos; total } | { tipo: "sin-grupos" }`.
-- **0 lugares:** «Quedan 0 lugares», todos los asientos ocupados y «Quedan 0 de 8». Los botones siguen en «Ver clase demo» (PRD 6.3).
+- **0 lugares:** «Quedan 0 lugares», todos los asientos ocupados y «Quedan 0 de 10». Los botones siguen en «Ver clase demo» (PRD 6.3).
 - **Sin grupos:** sin rótulo, `h2` «Horarios», sin leyenda ni tarjetas, y un `Alert` con borde y texto `warning`: «Por ahora no hay grupos abiertos.».
 
 ### P15 · Datos: se ven aunque no haya Supabase
@@ -577,7 +625,7 @@ Igual que en la v7: `?estado=con-datos` (por defecto), `cero-lugares`, `sin-grup
 ### P17 · Footer
 
 Igual que el HTML: sobre `background`, separado por una línea `card` y en una columna alineada a la izquierda.
-- **Marca:** el + a 16 px y «UnivelMas Academy» en `text-sm subtle-foreground`.
+- **Marca:** el logo del menú, en `foreground`, a `text-xl` con el + en `size-5` (P2).
 - **Sobre nosotros:** el título en `text-sm font-medium` y el texto en `text-sm muted-foreground`, `max-w-md`.
 - **Redes:** Facebook, Instagram y YouTube, en SVG en línea de Simple Icons en `muted-foreground`, con área de 44 × 44 y `"#"`.
 - **Enlaces:** en `text-sm subtle-foreground`, de 44 px de alto cada uno.
@@ -597,10 +645,22 @@ Sin cambios: la metadata y el JSON-LD de `prompts/seo.md`. La descripción usa e
 
 ### Decisiones de Santiago (9 dic 2026)
 
-- La Versión C se replica tal cual. Las excepciones E1 a E8 quedan aprobadas y registradas en PRD v3.3 (3.4).
+- La Versión C se replica tal cual. Las excepciones E1 a E8 quedan aprobadas y registradas en PRD v3.3 (3.4); E9 se aprobó al revisar la v8.
 - Del UI kit sólo los colores; lo demás, de shadcn y Tailwind (3.3). Queda en AGENTS §0, §4 y §5.
 - Animaciones en escritorio; en celular, estructura propia y página estática (P7 y P12).
 - Los lugares se ven aunque no haya Supabase (P15).
+
+### Decisiones de Santiago (9 a 11 dic 2026, al revisar la v8)
+
+- Precio de $500.00 MXN y promesa «Habla inglés con clases en vivo en formato de serie», en toda la Portada, el SEO y el PRD (3.4).
+- El copy de `content/es/portada.ts` y `content/es/ui.ts`, tal como lo editó a mano (P8).
+- Dos grupos de 10 con clases de 90 minutos; el sábado del Grupo 2 va como nota; 18 horas al mes y «menos de $30.00 MXN por hora de clase» (P14).
+- La sala premium y las tarjetas alineadas (P14).
+- La Herencia rueda como película, también en celular, y arranca sin espera (E9, P7).
+- Debajo de cada póster, título y renglones; pestañas con frase para antojar; motivo al 30 % (P10, P11).
+- Logo del menú también en el pie; favicon con el + (P2).
+- Asiento ocupado con el token `seat-taken` (P3).
+- «Clase demo» debajo de 360 px (P2, P12).
 
 ### Decisiones de la v7 que siguen vigentes
 
@@ -629,61 +689,68 @@ Sin cambios: la metadata y el JSON-LD de `prompts/seo.md`. La descripción usa e
 | H4 | Valores provisionales de PRD 3.3 | Santiago | El provisional |
 | H6 | Fotos | Santiago; de alumnos, sólo con permiso por escrito | Sin fotos, como el HTML |
 | H7 | Pantallas Método y Temporadas | Santiago, después del recorrido | `"#"` |
-| H8 | Imagen de Mr. Iggy | Santiago | Círculo verde, como el HTML |
+| H8 | Imagen de Mr. Iggy | Santiago | Sin avatar en el post |
 | H11 | Destino de «Entrar» y del aviso | Prompts de sesión y de Registro | `"#"` |
 | H12 | Motivos de T2 a T4 | Santiago | Los de P6 |
+| H13 | Presupuesto de JS propio: puede pasar de 30 KB (sección 10, «Última ejecución») | Santiago | Se reporta; no se cambia nada |
+| H14 | Prueba de nivel por grupo (propuesta en el PRD 3.4: sigue el horario de clase) | Santiago | La propuesta |
 
 ## 7. Archivos que cambian
 
+La v9 no cambia código: describe el que dejó la v8 con sus ajustes. Si se regenera desde cero, estos son los archivos:
+
 | Archivo | Cambio |
 | --- | --- |
-| `app/[locale]/page.tsx` | Se reescribe: 11 tramos con funciones locales |
-| `app/globals.css` | `--text-cartel`; `.fondo-billboard`, `.fondo-herencia` y `.fondo-poster`; animaciones de P7; salen las de la v7 sin consumidor; comentario de radios |
-| `components/sections/site-header.tsx` | Marca con el +, «Inicio» y botón blanco |
-| `components/sections/menu-movil.tsx` | Suma «Inicio» |
-| `components/sections/site-footer.tsx` | Estructura de P17 |
+| `app/[locale]/page.tsx` | 11 tramos con funciones locales |
+| `app/globals.css` | `--text-cartel`, `--breakpoint-xs` y `seat-taken`; `.fondo-billboard`, `.fondo-herencia` y `.fondo-poster`; animaciones de P7 y bloque «Película»; desplazamiento suave de P13; comentario de radios |
+| `components/sections/logo.tsx` | El logo de P2 |
+| `components/sections/pelicula.tsx` | La marca de la Película (P7) |
+| `components/sections/site-header.tsx`, `menu-movil.tsx` | Logo, «Inicio», botón blanco y ajustes de P12 |
+| `components/sections/site-footer.tsx` | Estructura de P17 con el logo |
 | `components/sections/video-youtube.tsx` | Miniatura de P8 y P12 |
-| `components/ui/tabs.tsx` | Nuevo, por la CLI de shadcn |
-| `lib/lugares.ts` | Datos de prueba en todos los entornos (P15) |
+| `components/ui/tabs.tsx` | Por la CLI de shadcn |
+| `lib/lugares.ts` | Datos de prueba en todos los entornos (P15) y `nota` (P14) |
 | `content/es/portada.ts`, `content/types.ts`, `content/es/ui.ts` | Copy de P8 |
-| `public/ilustraciones/motivo-1.svg` … `motivo-4.svg` | Nuevos |
-| `public/ilustraciones/` (nueve `.svg`) | Se borran (sección 4) |
-| `package.json` | Versión `0.1.0` |
+| `public/ilustraciones/motivo-1.svg` … `motivo-4.svg` | Motivos de P6 |
+| `app/icon.svg`, `public/icono.svg` | El + de Santiago (nivel B, no se edita) |
+| `package.json` | **Propuesta:** `0.2.0` en el commit de estos cambios (AGENTS §14: contenido nuevo es MENOR) |
 
-Ya actualizados junto con este prompt: `docs/prd-ejecutable.md` (v3.3) y `AGENTS.md` (§0, §4 y §5).
+Actualizados junto con este prompt: `docs/prd-ejecutable.md` (v3.4), `docs/funcionamiento.md`, `AGENTS.md` (métrica norte) y `prompts/seo.md`.
 
 ## 8. Requisitos de implementación y seguridad
 
 - Antes de escribir código, leer en `node_modules/next/dist/docs/01-app/` las guías de `Link`, `Image` (SVG), CSS y Server y Client Components.
 - **No se copia código del HTML.** Se lee su estructura y se reimplementa con React, Tailwind y shadcn, siguiendo las skills. Ni estilos en línea, ni clases, ni SVG de íconos.
-- Server Components por defecto. `'use client'` sólo en `video-youtube.tsx`, `site-header-movil.tsx`, `menu-movil.tsx`, `error.tsx` y las primitivas de shadcn.
+- Server Components por defecto. `'use client'` sólo en `video-youtube.tsx`, `site-header-movil.tsx`, `menu-movil.tsx`, `pelicula.tsx`, `error.tsx` y las primitivas de shadcn.
 - Ningún componente llama a un servicio desde el navegador. TypeScript estricto, sin `any`. El copy no vive en JSX.
 - **En los componentes no hay hex ni medidas fuera de la escala.** Excepciones declaradas:
   - `min-h-[85svh]`, `rounded-[3rem]` y `aspect-[3/4]`.
+  - `seat-taken` es token, no hex en el componente.
   - El grosor de bordes y trazos.
   - Los px de movimiento en `globals.css`.
 - Los `.svg` de `public/` no llevan `<script>`, enlaces ni recursos externos.
 - El iframe de YouTube no se monta antes de tocarlo.
 - Sin librerías de animación. Sin marca de terceros.
+- La Película no anima los asientos ni los números del contador (P7, regla 6).
 - **Datos de menores y bancarios:** la Portada no muestra ni pide ninguno.
-- **Presupuesto** (AGENTS §11): JS propio de `/es` < 30 KB comprimido, medido en el navegador con `next start` (suma de `encodedBodySize` de los `.js`). La v7 medía ~22.5 KB; `Tabs` suma. **Si pasa de 30 KB, se reporta antes de cambiar nada.**
+- **Presupuesto** (AGENTS §11): JS propio de `/es` < 30 KB comprimido, medido en el navegador con `next start` (suma de `encodedBodySize` de los `.js`). La v8 midió entre 21 y 34 KB (sección 10). **Si pasa de 30 KB, se reporta antes de cambiar nada.**
 
 ## 9. Criterios de aceptación
 
-**Del PRD v3.3 (Pantalla 1):**
+**Del PRD v3.4 (Pantalla 1):**
 
-1. En un celular la promesa y el precio «$550.00 MXN al mes con IVA, congelado 12 meses» se ven sin bajar.
-2. La suma de los lugares de los 3 horarios es igual al total del contador (1 + 3 + 3 = 7).
+1. En un celular la promesa y el precio «$500.00 MXN al mes con IVA, congelado 12 meses» se ven sin bajar.
+2. La suma de los lugares de los 2 horarios es igual al total del contador (1 + 3 = 4).
 3. La única acción principal es «Ver clase demo», en blanco, y lleva a Registro; puede repetirse en el menú.
 4. No aparece precio tachado, precio «regular», descuento ni pago anual.
 5. El contador no usa rojo ni verde.
 
 **Agregados por este prompt:**
 
-6. A 1440 px, la página coincide con `design/portada-version-c.html` tramo por tramo: orden, composición, jerarquía, textos y color de cada pieza (P1, P3 y P8). Las únicas diferencias son las de P1 (menú fijo), P6 (motivos), P8 (datos de `getLugares()` y preguntas reales) y P13.
+6. A 1440 px, la página coincide con `design/portada-version-c.html` tramo por tramo: orden, composición, jerarquía y color de cada pieza (P1 y P3); los textos son los de P8. Las únicas diferencias son las de P1 (menú fijo), P6 (motivos), P8, P10, P11, P13, P14 (dos grupos, sala premium) y E9.
 7. Los colores de temporada en texto aparecen sólo en las piezas de E2; `success` y `destructive` no aparecen.
 8. «Sin contratos» se ve bajo el precio; «CENNI B2» no aparece en la Portada.
-9. Con `?estado=cero-lugares`: «Quedan 0 lugares», los 24 asientos ocupados y los botones siguen en «Ver clase demo».
+9. Con `?estado=cero-lugares`: «Quedan 0 lugares», los 20 asientos ocupados y los botones siguen en «Ver clase demo».
 10. Con `?estado=sin-grupos`: «Por ahora no hay grupos abiertos.» en ámbar, sin tarjetas ni leyenda.
 11. Con `?estado=video-error`: «El video no cargó. Tócalo para intentar de nuevo.» y lo demás no cambia.
 12. Al cargar no hay `<iframe>` ni peticiones a YouTube.
@@ -696,15 +763,17 @@ Ya actualizados junto con este prompt: `docs/prd-ejecutable.md` (v3.3) y `AGENTS
 19. A 768 px, cada tramo sigue la columna de tablet de P12.
 20. En celular, el menú abre un Dialog con Inicio, los 3 enlaces y «Entrar»; el foco queda dentro y regresa a ≡ al cerrar.
 21. En escritorio (Chrome), cada tramo tiene el movimiento de P7; el `h1`, los asientos y los números del contador no se mueven.
-22. En celular, con `prefers-reduced-motion: reduce` y en Firefox, todo se ve completo y quieto desde que carga; nada queda transparente ni desplazado.
-23. Con `npm run build && npm run start`, el contador muestra «Quedan 7 lugares» y los tres grupos (P15).
+22. En celular, con `prefers-reduced-motion: reduce` y en Firefox, todo se ve completo y quieto desde que carga; nada queda transparente ni desplazado. La excepción es la Herencia en celular sin movimiento reducido (E9).
+23. Con `npm run build && npm run start`, el contador muestra «Quedan 4 lugares» y los dos grupos (P15).
 24. Se ven, con `href="#"`: «Entrar» (menú, Dialog y acceso), los dos «Conoce…», «Aviso de privacidad» y las redes.
 25. Fuera de `tabs.tsx`, este prompt no crea componentes nuevos.
 26. En los componentes no hay hex ni radios en crudo, salvo `rounded-[3rem]`.
 27. En el build de producción, `?estado=` no cambia nada y el texto del selector no aparece en `.next/`.
 28. El JS propio de `/es` pesa menos de 30 KB comprimido.
 29. Todo objetivo táctil mide al menos 44 px; un solo `h1`.
-30. No queda ninguna referencia a los nueve `.svg` borrados.
+30. No queda ninguna referencia a los nueve `.svg` borrados de la v7.
+31. La Herencia rueda al entrar el 15 % de la sección, el título se ve desde el primer instante y la secuencia termina en unos 7.4 s; al salir y volver, rueda de nuevo.
+32. Las dos tarjetas de grupo muestran sus asientos a la misma altura desde 768 px, y la nota del sábado cabe en un renglón desde 320 px.
 
 ## 10. Checks y pasos de prueba
 
@@ -722,37 +791,15 @@ Ya actualizados junto con este prompt: `docs/prd-ejecutable.md` (v3.3) y `AGENTS
    - `grep -rnE "billboard.svg|tiempo.svg|puerta.svg|cierre.svg|temporada-[1-4].svg|iggy.svg" app components content` (criterio 30).
 10. Correr `web-design-guidelines` sobre los archivos nuevos y modificados.
 11. Al final, una sola vez: `npm run build && npm run start`. Comprobar el criterio 23, medir el JS y buscar el texto del selector en `.next/`.
-12. Repasar los 30 criterios en tres cubetas: cumple · no cumple · no verificable.
-13. **Registrar el resultado** en una sección final `## 11. Resultado de la ejecución v8`, con la fecha, la salida exacta de los checks, el JS medido y los criterios en tres listas. **Es temporal:** al escribir la v9, lo que encontró pasa a las secciones 1 a 10 y la sección 11 se borra.
+12. Repasar los 32 criterios en tres cubetas: cumple · no cumple · no verificable.
+13. **Registrar el resultado** en una sección final «11. Resultado de la ejecución v9», con la fecha, la salida exacta de los checks, el JS medido y los criterios en tres listas. **Es temporal:** al escribir la v10, lo que encontró pasa a las secciones 1 a 10 y la sección 11 se borra.
 
-## 11. Resultado de la ejecución v8
+### Última ejecución (v8, 9 a 11 dic 2026)
 
-**Fecha:** 9 dic 2026. **Temporal:** al escribir la v9, lo que encontró pasa a las secciones 1 a 10 y esta sección se borra.
-
-**Checks**
-- `npm run typecheck`: sin errores (`tsc --noEmit`, salida vacía).
-- `npm run lint`: sin errores (`eslint .`, salida vacía).
-- `npm run build`: compila; `/es` sale como SSG.
-- Búsquedas de la sección 10: ningún hex en `app/[locale]` ni `components/sections`; un solo radio arbitrario (`rounded-[3rem]`); ninguna referencia a los nueve `.svg` borrados; `components/` sólo suma `ui/tabs.tsx`.
-- `web-design-guidelines`: se aplicaron tres ajustes (apóstrofo tipográfico en «I’m», `translate="no"` en la marca y `touch-action: manipulation`). Queda una nota: la luz del billboard respira en bucle de 12 s sin control de pausa; es decorativa, sólo en escritorio, y se detiene con movimiento reducido.
-
-**Ajustes durante la ejecución**
-- `buttonVariants({ className })` no fusiona clases: los botones blancos se arman con `cn(buttonVariants(), …)`.
-- Las filas deslizables llevan `scroll-px-6` para que el `snap` no las pegue al borde.
-- `npx shadcn add tabs` importó `cn` de un paquete `cn`: se cambió a `@/lib/utils` y se desinstaló el paquete. `button.tsx` no se tocó.
-- **Diferencia con P10:** las pestañas usan orientación horizontal en todos los anchos (flechas izquierda y derecha), porque la orientación no puede cambiar por ancho sin JS. En escritorio la lista se ve vertical.
-- **Diferencia con P10:** el nombre de la temporada dentro de la pestaña es `<span>`, no `h3`: un botón sólo admite contenido de frase. El `h3` está en el panel.
-- **Diferencia con el HTML:** «Entrar» del bloque de acceso va sobre `background`, no sobre `card`: en el HTML el botón tiene el mismo color que su tarjeta y no se distingue.
-
-**JS medido** (`next start`, Chrome, suma de `encodedBodySize` de los `.js` de `/es`): total 174.2 KB. El JS propio no se puede separar exacto: los chunks propios mezclan nuestro código con Base UI (Tabs, Accordion) y el menú.
-- Seguro propio: 15.9 KB (pestañas, acordeón y video) + 3.5 + 1.3 + 0.2 KB.
-- Compartido con el panel del menú (Base UI): 12.7 KB, que el navegador baja al cargar.
-- **Estimado: entre 21 y 34 KB.** Puede pasar de 30 KB. Se reporta sin cambiar nada, como pide la sección 8.
-
-**Criterios**
-
-*Cumple:* 2, 4, 5, 6 (cotejo visual a 1440 con capturas), 7, 8, 9, 10, 11, 12, 13 (clic; flechas por la primitiva), 14, 15, 16, 17, 18 (capturas a 375), 19 (captura a 768), 21 (Chrome: barras que se llenan a media página, entradas y panel), 22 (capturas con movimiento reducido), 23, 24, 25, 26, 27, 29, 30.
-
-*No verificable aquí:* 1 (la captura a 375 × 667 muestra promesa y precio arriba, pero falta confirmarlo en un celular real), 3 (sin Registro, «Ver clase demo» cae en el 404), 20 (Dialog del menú con teclado), 22 en Firefox, 28 (ver «JS medido»).
-
-*No cumple:* ninguno confirmado.
+- `npm run typecheck` y `npm run lint`: sin errores, también después de cada ajuste del 11 dic.
+- `npm run build` (9 dic): compila; `/es` sale como SSG. No se ha vuelto a correr tras los ajustes del 11 dic.
+- Búsquedas del paso 9: ningún hex, un solo radio arbitrario y ninguna referencia a los `.svg` borrados.
+- `web-design-guidelines`: se aplicaron el apóstrofo tipográfico en «I’m», `translate="no"` en la marca y `touch-action: manipulation`. Queda una nota: la luz del billboard respira en bucle de 12 s sin control de pausa; es decorativa, sólo en escritorio, y se detiene con movimiento reducido.
+- Ajustes técnicos: `buttonVariants({ className })` no fusiona clases, así que los botones blancos usan `cn(buttonVariants(), …)`; las filas deslizables llevan `scroll-px-6`; `npx shadcn add tabs` importó `cn` de un paquete `cn`, se cambió a `@/lib/utils` y se desinstaló. «Entrar» del acceso va sobre `background`: en el HTML tenía el color de su tarjeta y no se distinguía.
+- **JS medido** (`next start`, 9 dic): 174.2 KB en total. El JS propio no se separa exacto porque los chunks mezclan nuestro código con Base UI: seguro propio 20.9 KB, más 12.7 KB compartidos con el panel del menú. **Estimado: entre 21 y 34 KB** (H13).
+- **Criterios.** Cumplen: 2, 4 a 19, 21 a 27, 29 y 30, y 31 y 32 (medidos en el navegador el 11 dic). No verificables: 1 (falta un celular real), 3 (sin Registro), 20 (Dialog con teclado), 22 en Firefox y 28 (JS). No cumple: ninguno confirmado.

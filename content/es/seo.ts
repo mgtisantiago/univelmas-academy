@@ -11,7 +11,7 @@
 import type { SeoCopy } from "@/content/types";
 
 const DESCRIPTION =
-  "Domina y avanza en hablar inglés, con clases en vivo en formato de serie. $550.00 MXN al mes con IVA, sin contratos.";
+  "Habla inglés con clases en vivo en formato de serie. $500.00 MXN al mes con IVA, sin contratos.";
 
 export const SEO: SeoCopy = {
   siteDescription: DESCRIPTION,
@@ -29,7 +29,7 @@ export const SEO: SeoCopy = {
   course: {
     name: "Inglés en vivo de 12 meses para estudiantes de 11 a 15 años",
     description:
-      "Domina y avanza en hablar inglés, con clases en vivo en formato de serie.",
+      "Habla inglés con clases en vivo en formato de serie.",
     priceCategory: "Mensualidad",
   },
 

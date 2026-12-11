@@ -14,8 +14,18 @@ export const SITE_URL =
 
 export const SITE_NAME = "UnivelMas Academy";
 
-/** El logo del UI kit, verbatim en `public/` (prompts/seo.md, nivel B). */
+/** El logo horizontal del UI kit (352 × 56), verbatim en `public/` (prompts/seo.md, nivel B). */
 export const LOGO_PATH = "/logo.svg";
+
+/** Proporción del logo horizontal: quien lo pinte debe respetarla para no deformarlo. */
+export const LOGO_RATIO = 352 / 56;
+
+/**
+ * El + solo, cuadrado, sobre el fondo del sitio. Es el ícono de la pestaña
+ * (`app/icon.svg` es copia exacta), el de iPhone y el logo para Google, que
+ * pide un logo cuadrado de al menos 112 px.
+ */
+export const ICON_PATH = "/icono.svg";
 
 /**
  * El background de PRD 3.1 para lo que no puede leer CSS: `themeColor` y las
@@ -61,7 +71,7 @@ export function educationalOrganizationJsonLd(seo: SeoCopy) {
     name: SITE_NAME,
     url: absolute(`/${DEFAULT_LOCALE}`),
     description: seo.organization.description,
-    logo: absolute(LOGO_PATH),
+    logo: absolute(ICON_PATH),
   } as const;
 }
 
@@ -79,7 +89,7 @@ export function courseJsonLd(seo: SeoCopy) {
     },
     offers: {
       "@type": "Offer",
-      price: "550.00",
+      price: "500.00",
       priceCurrency: "MXN",
       category: seo.course.priceCategory,
     },

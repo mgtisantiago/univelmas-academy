@@ -1,5 +1,5 @@
 /**
- * Copy de la Portada (prompts/portada.md v8, P8).
+ * Copy de la Portada (prompts/portada.md v9, P8).
  *
  * Origen de los textos:
  * - `design/portada-version-c.html`, el diseño de Santiago: se copia letra por
@@ -10,22 +10,18 @@
 
 import type { PortadaCopy } from "@/content/types";
 
-const PRECIO = "$550.00 MXN";
+const PRECIO = "$500.00 MXN";
 
 export const PORTADA: PortadaCopy = {
   /* 1 · Billboard. */
   billboard: {
-    rotulo: "Estreno · Serie original",
-    /* PRD v3.3, 6.1 (E3). */
-    promesa: "Domina y avanza en hablar inglés, con clases en vivo en formato de serie",
-    enVivo: "En vivo - 11 a 15 años",
-    ficha: ["4 temporadas", "Grupos de 8"],
-    /* El tráiler lleva subtítulos (PRD 3.1). Nombre accesible: propuesta. */
+    rotulo: "Estreno · Modalidad en línea",
+    promesa: "Habla inglés con clases en vivo en formato de serie",
+    enVivo: "En vivo",
     cc: { texto: "CC", etiqueta: "Con subtítulos" },
-    precio: PRECIO,
-    precioDetalle: "al mes con IVA, congelado 12 meses",
-    /* E5: la Portada lleva sólo «Sin contratos». */
-    sinContratos: "Sin contratos",
+    ficha: ["4 temporadas"],
+    precioDetalle: "Avanza episodio por episodio mientras practicas conversación real",
+    sinContratos: `${PRECIO} al mes con IVA incluido, congelado por 12 meses. Sin contratos`,
     masInfo: { texto: "Más información", href: "#metodo" },
   },
 
@@ -73,13 +69,14 @@ export const PORTADA: PortadaCopy = {
   temporadas: {
     titulo: "Un año, cuatro temporadas",
     entrada:
-      "Cada temporada es una historia de 12 semanas. Y termina cuando tu hijo presenta su propio proyecto.",
+      "Cada temporada es una historia de 12 semanas (3 meses). Termina cuando tu hijo presenta su propio proyecto.",
     lista: [
       {
         codigo: "T1",
         nombre: "Who am I?",
         logra: "Se presenta y habla de sí mismo.",
-        proyecto: "Un video de 1 minuto, “Meet me”.",
+        proyecto: "Un video fantástico, “Meet me”.",
+        antojo: "Las primeras frases que dice sin pensarlo dos veces.",
         rotulo: "Temporada 1 · 12 semanas",
         motivo: "/ilustraciones/motivo-1.svg",
       },
@@ -87,7 +84,8 @@ export const PORTADA: PortadaCopy = {
         codigo: "T2",
         nombre: "My world",
         logra: "Habla de su rutina y de su mundo.",
-        proyecto: "Un tour en video por un lugar de su ciudad.",
+        proyecto: "Un tour en video por un lugar que le gusta enseñar.",
+        antojo: "Lo que hace cada día, lo que sabe hacer, lo que le gustaría.",
         rotulo: "Temporada 2 · 12 semanas",
         motivo: "/ilustraciones/motivo-2.svg",
       },
@@ -95,7 +93,8 @@ export const PORTADA: PortadaCopy = {
         codigo: "T3",
         nombre: "My stories",
         logra: "Cuenta lo que hizo.",
-        proyecto: "Una historia de 2 minutos.",
+        proyecto: "Una historia increíble.",
+        antojo: "El partido, el viaje, lo que pasó el fin de semana. Ahora lo cuenta en inglés.",
         rotulo: "Temporada 3 · 12 semanas",
         motivo: "/ilustraciones/motivo-3.svg",
       },
@@ -103,14 +102,14 @@ export const PORTADA: PortadaCopy = {
         codigo: "T4",
         nombre: "My future",
         logra: "Hace planes.",
-        proyecto: "Una presentación final con todo lo aprendido.",
+        proyecto: "Una presentación final.",
+        antojo: "Qué quiere ser y a dónde quiere ir. Compara, decide y lo dice en inglés.",
         rotulo: "Temporada 4 · 12 semanas",
         motivo: "/ilustraciones/motivo-4.svg",
       },
     ],
     lograEtiqueta: "Qué logra",
     proyectoEtiqueta: "Proyecto",
-    proyectoPrefijo: "Proyecto: ",
     /* H7: sin pantalla todavía. Se ve. */
     conoceMas: { texto: "Conoce las 4 temporadas →", href: "#" },
   },
@@ -119,33 +118,61 @@ export const PORTADA: PortadaCopy = {
   metodo: {
     titulo: { antes: "Cada semana, un ", resalta: "episodio", color: 4, despues: " en tres partes" },
     entrada:
-      "Aquí el inglés se vive por temporadas. Y no lo hacen solos. Van en grupo, con chicos y chicas de su edad.",
+      "Aquí el inglés se vive por temporadas. Y no lo hacen solos. Van en grupo, con estudiantes de su edad.",
     /* Propuesta. */
     partesEtiqueta: "Las tres partes de un episodio",
     partes: [
       {
         etiqueta: "Parte 1 de 3",
         /* Propuesta: nombre accesible. */
-        nombre: "Parte 1 de 3: corregir un post en inglés",
+        nombre: "Parte 1 de 3: explicar. Ejemplo: corregir un post",
         muestra: {
           tipo: "post",
+          /* Elegido por Santiago: el reto es encontrar y arreglar el error. */
+          rotulo: "Fix it",
           nombre: "Mr. Iggy",
           usuario: "@mr.iggy",
           antes: "She",
           quitado: "are",
           puesto: "is",
-          despues: "my best friend #friends",
+          despues: "my best #friend",
         },
+        titulo: "Explicar",
+        renglones: [
+          "Empieza el episodio, con un diálogo.",
+          "Aprende algo nuevo, paso a paso.",
+          "Y domina poco a poco el lenguaje.",
+        ],
       },
       {
         etiqueta: "Parte 2 de 3",
-        nombre: "Parte 2 de 3: completar una frase",
-        muestra: { tipo: "hueco", antes: "I’m", despues: "from Mérida." },
+        nombre: "Parte 2 de 3: practicar. Ejemplo: roleplay",
+        /* Elegido por Santiago: la actividad de docs/funcionamiento.md. */
+        muestra: {
+          tipo: "hueco",
+          rotulo: "Roleplay",
+          frases: [
+            { antes: "I’m", despues: "from Mérida." },
+            /* Propuesta: segundo renglón, pedido por Santiago. */
+            { antes: "I", despues: "video games." },
+          ],
+        },
+        titulo: "Practicar",
+        renglones: [
+          "Participan en equipo por pares.",
+          "Automatizan lo que aprendieron.",
+          "Y mejoran su pronunciación.",
+        ],
       },
       {
         etiqueta: "Parte 3 de 3",
-        nombre: "Parte 3 de 3: presentarse al grupo",
+        nombre: "Parte 3 de 3: conectar. Ejemplo: show and tell",
         muestra: { tipo: "show", rotulo: "Show and tell", renglones: ["I’m Luis.", "I’m a gamer."] },
+        titulo: "Conectar",
+        renglones: [
+          "Habla de lo que le gusta... anime, música, videojuegos o deportes.",
+          "Y demuestra lo que ha aprendido.",
+        ],
       },
     ],
     reglas: {
@@ -169,22 +196,22 @@ export const PORTADA: PortadaCopy = {
     filas: [
       {
         titulo: "En escena: Estudiantes",
-        cifra: "60 min",
-        frase: "Clases en vivo.",
+        cifra: "4.5 horas",
+        frase: "Clases en vivo",
         lista: [
           "Habla en cada clase, sin excepción.",
+          "Practica en casa, a su propio ritmo.",
           "Un proyecto al cerrar cada temporada.",
-          "Practica en casa, a su ritmo.",
         ],
       },
       {
-        titulo: "Detrás de cámaras: Padres de familia",
+        titulo: "Detrás de cámaras: Familia",
         cifra: "30 min",
-        frase: "A la semana. No necesitas saber inglés.",
+        frase: "No necesitas saber inglés",
         lista: [
-          "Lo ves presentar al cerrar cada temporada.",
-          "Sabes qué pasa cada semana.",
-          "Cada mes, sabes cómo va.",
+          "Sabes qué pasa en cada semana.",
+          "Mes a mes, sabes cómo avanzamos.",
+          "Los ves mejorar al cerrar cada temporada.",
         ],
       },
     ],
@@ -194,13 +221,13 @@ export const PORTADA: PortadaCopy = {
   herencia: {
     titulo: "Una herencia que abre puertas",
     intro: "Alguna vez escuché esta frase:",
-    cita: "«Los límites de tu lenguaje son los límites de tu mundo».",
+    cita: "«Los límites de tu lenguaje son los límites de tu mundo»",
     renglones: [
-      "Todos queremos dejarles algo.",
-      "No hablo de una casa ni de dinero.",
-      "Hablo de algo que nadie les puede quitar.",
+      "Todos queremos dejarles algo",
+      "No solamente desde lo espiritual y material",
+      "Hablo de algo que nadie les puede quitar",
     ],
-    remate: "Hablar inglés.",
+    remate: "Hablar inglés",
   },
 
   /* 8 · Plan (PRD 3.2, «Qué incluye»). */
@@ -209,11 +236,11 @@ export const PORTADA: PortadaCopy = {
     frase: "Clases en vivo, no videos grabados.",
     cabecera: "Plan mensual",
     precio: PRECIO,
-    precioDetalle: "al mes con IVA, congelado 12 meses",
-    ancla: "Menos de $50.00 MXN por clase",
+    precioDetalle: "Al mes con IVA incluído, congelado 12 meses",
+    ancla: "Menos de $30.00 MXN por hora",
     renglones: [
-      { etiqueta: "Clases en vivo", valor: "12 al mes", incluido: false },
-      { etiqueta: "Grupo", valor: "Máximo 8 estudiantes", incluido: false },
+      { etiqueta: "Clases en vivo", valor: "18 horas al mes", incluido: false },
+      { etiqueta: "Grupo", valor: "Máximo 10 estudiantes", incluido: false },
       { etiqueta: "Reporte mensual", valor: "Incluido", incluido: true },
       { etiqueta: "Evaluación al final de cada temporada", valor: "Incluido", incluido: true },
       { etiqueta: "Guías para practicar en casa", valor: "Incluido", incluido: true },
@@ -226,7 +253,7 @@ export const PORTADA: PortadaCopy = {
     rotulo: "Funciones disponibles",
     /* El singular es propuesta. */
     total: (quedan) => (quedan === 1 ? "Queda 1 lugar" : `Quedan ${quedan} lugares`),
-    bajada: "Grupos de 8 personas.",
+    bajada: "Grupos de 10 estudiantes.",
     ocupado: "Ocupado",
     libre: "Libre",
     pantalla: "Pantalla",
@@ -250,21 +277,21 @@ export const PORTADA: PortadaCopy = {
       {
         pregunta: "¿Qué pasa si mi hijo falta?",
         respuesta:
-          "El episodio y sus actividades quedan en Classroom para que se ponga al día antes de la siguiente clase.",
+          "El episodio y sus actividades quedan guardados para que se ponga al día antes de la siguiente clase.",
       },
       {
         pregunta: "¿Para qué nivel es?",
         respuesta:
-          "Para quien empieza desde cero, sabe lo básico o ya conversa un poco. En la prueba de nivel vemos desde dónde empieza tu hijo.",
+          "Para quien empieza desde cero, sabe lo básico o ya conversa un poco. En la prueba de nivel vemos desde dónde inicia.",
       },
       {
         pregunta: "¿Cómo me doy de baja?",
-        respuesta: "Sin contratos ni permanencia: dejas de pagar cuando quieras.",
+        respuesta: "Dejas de pagar cuando quieras. Sin contratos ni permanencia.",
       },
       {
         pregunta: "¿Cómo se paga?",
         respuesta:
-          "Por transferencia, $550.00 MXN el día 1 de cada mes; el primer mes, en los 3 días después de apartar. Si necesitas factura, la pides por WhatsApp.",
+          "Por transferencia, el día 1 de cada mes; el primer mes, en los 3 días después de apartar.",
       },
       {
         pregunta: "¿Hay semanas libres?",
@@ -285,7 +312,7 @@ export const PORTADA: PortadaCopy = {
   },
   acceso: {
     titulo: "¿Ya te registraste?",
-    linea: "Entra para ver su lugar y lo que sigue.",
+    linea: "Entra para apartar o confirmar tu lugar y ver lo que sigue.",
     /* H11: destino pendiente del prompt de la sesión. Se ve. */
     boton: { texto: "Entrar", href: "#" },
   },

@@ -26,8 +26,12 @@ export type ConColor = {
   readonly despues: string;
 };
 
-/** Muestra real de la clase, dentro de cada póster del método (P11). */
-export type Muestra =
+/**
+ * Muestra real de la clase, dentro de cada póster del método (P11). Las tres
+ * llevan el mismo rótulo arriba (en inglés, el nombre de la actividad) para
+ * que tengan la misma estructura.
+ */
+export type Muestra = { readonly rotulo: string } & (
   | {
       readonly tipo: "post";
       readonly nombre: string;
@@ -37,8 +41,13 @@ export type Muestra =
       readonly puesto: string;
       readonly despues: string;
     }
-  | { readonly tipo: "hueco"; readonly antes: string; readonly despues: string }
-  | { readonly tipo: "show"; readonly rotulo: string; readonly renglones: Renglones };
+  | {
+      readonly tipo: "hueco";
+      /** Cada frase va en un renglón, con un hueco entre `antes` y `despues`. */
+      readonly frases: readonly { readonly antes: string; readonly despues: string }[];
+    }
+  | { readonly tipo: "show"; readonly renglones: Renglones }
+);
 
 /** Íconos de la Portada. El nombre del ícono real vive en la página. */
 export type IconoMosaico = "serie" | "jugar" | "deporte" | "dibujar";
@@ -50,6 +59,8 @@ export type TemporadaCopy = {
   readonly nombre: string;
   readonly logra: string;
   readonly proyecto: string;
+  /** Sólo escritorio, en la pestaña: de qué se trata, para antojar. */
+  readonly antojo: string;
   readonly rotulo: string;
   readonly motivo: string;
 };
@@ -69,7 +80,6 @@ export type PortadaCopy = {
     readonly enVivo: string;
     readonly ficha: Renglones;
     readonly cc: { readonly texto: string; readonly etiqueta: string };
-    readonly precio: string;
     readonly precioDetalle: string;
     readonly sinContratos: string;
     readonly masInfo: Enlace;
@@ -106,7 +116,6 @@ export type PortadaCopy = {
     readonly lista: readonly TemporadaCopy[];
     readonly lograEtiqueta: string;
     readonly proyectoEtiqueta: string;
-    readonly proyectoPrefijo: string;
     readonly conoceMas: Enlace;
   };
   readonly metodo: {
@@ -119,6 +128,9 @@ export type PortadaCopy = {
       /** Nombre accesible del póster: el número gigante es decorativo. */
       readonly nombre: string;
       readonly muestra: Muestra;
+      /** Debajo del póster: qué pasa en esa parte. */
+      readonly titulo: string;
+      readonly renglones: Renglones;
     }[];
     readonly reglas: {
       readonly rotulo: string;
@@ -195,6 +207,8 @@ export type UiCopy = {
     readonly secciones: readonly Enlace[];
     readonly entrar: Enlace;
     readonly cta: Enlace;
+    /** El texto del botón principal en celular angosto (menos de 360 px). */
+    readonly ctaCorto: string;
     readonly abrir: string;
     readonly cerrar: string;
     readonly titulo: string;

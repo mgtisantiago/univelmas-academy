@@ -11,6 +11,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Celular angosto: desde aquí el menú cabe con «Ver clase demo» completo. */
+  --breakpoint-xs: 22.5rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -55,6 +57,7 @@
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
   --color-subtle-foreground: var(--subtle-foreground);
+  --color-seat-taken: var(--seat-taken);
 
   /*
    * Colores de temporada y fondo noche (prompts/portada.md, P3). Son de
@@ -124,6 +127,10 @@
 
   /* El «texto tenue» del PRD: duración, fecha, datos menores. */
   --subtle-foreground: #C9CFDB;
+
+  /* Relleno del asiento ocupado en el contador (aprobado por Santiago). 3.1:1
+     contra la tarjeta y 3.6:1 contra el fondo: el mínimo de 3:1 para gráficos. */
+  --seat-taken: #626A7F;
 
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
@@ -195,15 +202,21 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* Portada (prompts/portada.md v8, P3 y P7)                                   */
+/* Portada (prompts/portada.md v9, P3 y P7)                                   */
 /* -------------------------------------------------------------------------- */
 
 /*
  * Desplazamiento suave a las anclas del menú, sólo si la persona no pidió
- * movimiento reducido.
+ * movimiento reducido. Sólo aplica mientras alguien usa un enlace: con el
+ * puntero o el dedo encima de un ancla (Safari no enfoca los enlaces al
+ * hacer clic) o con el foco dentro de la página (teclado, y el menú de
+ * celular, que regresa el foco al botón al cerrarse). Al recargar no se
+ * cumple ninguna: el navegador regresa a la posición de golpe, sin el sube y
+ * baja que se veía en Protagonistas.
  */
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html:focus-within,
+  html:has(a[href*="#"]:hover) {
     scroll-behavior: smooth;
   }
 }
@@ -438,14 +451,134 @@
     .anima-tacha::after {
       animation: llena-x ease-out both;
       animation-timeline: view();
-      animation-range: cover 30% cover 40%;
+      /* Temprano: la corrección termina cuando la frase apenas va entrando,
+         antes de que el ojo llegue a leerla. */
+      animation-range: cover 8% cover 16%;
     }
 
     .anima-aparece {
       animation: funde ease-out both;
       animation-timeline: view();
-      animation-range: cover 40% cover 48%;
+      animation-range: cover 16% cover 22%;
     }
+  }
+}
+
+/*
+ * Película: Herencia rueda como apertura de película cada vez que entra a la
+ * pantalla, también en celular. `components/sections/pelicula.tsx` pone
+ * `data-pelicula`:
+ * - `lista`: las tomas esperan a oscuras. Sólo existe si el JS llegó y la
+ *   sección está fuera de la pantalla; sin JS no hay marca y todo se ve quieto.
+ * - `rueda`: corre la secuencia de unos 7.4 s. Arranca sin espera, para que
+ *   el título ya se vea aunque bajes rápido.
+ * Excepciones a «sólo transform y opacity»: la cita usa `filter: blur()` para
+ * el cambio de foco y el resaltador usa `clip-path` para el trazo.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-pelicula="lista"] [data-toma] {
+    opacity: 0;
+  }
+  [data-pelicula="lista"] [data-toma="velo"] {
+    opacity: 1;
+  }
+
+  [data-pelicula="rueda"] [data-toma] {
+    animation: funde 600ms ease-out both;
+  }
+
+  /* 0 – 0.8 s: la escena aparece desde el negro. */
+  [data-pelicula="rueda"] [data-toma="velo"] {
+    animation: apaga 800ms ease-out both;
+  }
+
+  /* 0 s: el título de apertura rueda letra por letra, como un tablero. */
+  [data-pelicula="rueda"] [data-toma="letra"] {
+    animation: rueda-letra 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 35ms);
+  }
+
+  /* 1.0 s: la voz en off. */
+  [data-pelicula="rueda"] [data-toma="intro"] {
+    animation-delay: 1s;
+  }
+
+  /* 1.6 s: la cita pasa de borrosa a nítida. */
+  [data-pelicula="rueda"] [data-toma="cita"] {
+    animation: enfoca 1.4s ease-out 1.6s both;
+  }
+
+  /* 3.0 s: las cuatro barras se llenan, una tras otra. */
+  [data-pelicula="rueda"] [data-toma="barra"] {
+    animation: llena-x 500ms ease-out both;
+    animation-delay: calc(3s + var(--i, 0) * 150ms);
+  }
+
+  /* 3.8 s: los renglones, como subtítulos. */
+  [data-pelicula="rueda"] [data-toma="renglon"] {
+    animation: entra-arriba 600ms ease-out both;
+    animation-delay: calc(3.8s + var(--i, 0) * 600ms);
+  }
+
+  /* 5.6 s: el nombre de la película. */
+  [data-pelicula="rueda"] [data-toma="remate"] {
+    animation: remate 900ms cubic-bezier(0.16, 1, 0.3, 1) 5.6s both;
+  }
+
+  /* 6.6 s: el resaltador barre «Hablar inglés.» de izquierda a derecha. */
+  [data-pelicula="rueda"] [data-toma="resaltador"] {
+    animation: resalta 800ms cubic-bezier(0.65, 0, 0.35, 1) 6.6s both;
+  }
+}
+
+@keyframes apaga {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes rueda-letra {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em) rotateX(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes resalta {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes enfoca {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes remate {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 

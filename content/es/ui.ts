@@ -43,6 +43,8 @@ export const UI: UiCopy = {
     entrar: { texto: "Entrar", href: "#" },
     /* La ruta cae en el 404 hasta el prompt de Registro (P19). */
     cta: { texto: "Ver clase demo", href: "/es/registro" },
+    /* Aprobado por Santiago: a menos de 360 px «Ver clase demo» no cabe. */
+    ctaCorto: "Clase demo",
     abrir: "Abrir menú",
     cerrar: "Cerrar menú",
     titulo: "Menú",
@@ -54,7 +56,7 @@ export const UI: UiCopy = {
     sobre: {
       titulo: "Sobre nosotros",
       texto:
-        "Un programa de inglés en línea, con clases en vivo, para chicos y chicas de 11 a 15 años. Lo creó Santiago, un papá cuyos hijos aprendieron inglés con este método.",
+        "Un programa de inglés en línea, con clases en vivo. Lo creó Santiago, un papá cuyos hijos aprendieron inglés con este método y concepto.",
     },
     /* H2: `"#"` mientras no haya dirección (decisión 11). */
     redes: [

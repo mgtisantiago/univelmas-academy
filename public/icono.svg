@@ -1,0 +1,74 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g clip-path="url(#clip0_2129_33)">
+<g clip-path="url(#clip1_2129_33)">
+<use xlink:href="#stroke0_2129_33" fill="url(#paint0_linear_2129_33)"/>
+<mask id="stroke1_2129_33" maskUnits="userSpaceOnUse" x="212" y="32" width="88" height="196" fill="black">
+<rect fill="white" x="212" y="32" width="88" height="196"/>
+<use xlink:href="#stroke0_2129_33"/>
+</mask>
+<path d="M256 40C275.882 40 292 52.4369 292 67.7785V192.221C292 207.563 275.882 220 256 220C236.118 220 220 207.563 220 192.221V67.7785C220 52.4369 236.118 40 256 40Z" stroke-width="16" stroke="url(#paint1_linear_2129_33)" stroke-opacity="0.24" mask="url(#stroke1_2129_33)"/>
+<use xlink:href="#stroke2_2129_33" fill="url(#paint2_linear_2129_33)"/>
+<mask id="stroke3_2129_33" maskUnits="userSpaceOnUse" x="32" y="212" width="196" height="88" fill="black">
+<rect fill="white" x="32" y="212" width="196" height="88"/>
+<use xlink:href="#stroke2_2129_33"/>
+</mask>
+<path d="M67.7785 220H192.221C207.563 220 220 236.118 220 256C220 275.882 207.563 292 192.221 292H67.7785C52.4369 292 40 275.882 40 256C40 236.118 52.4369 220 67.7785 220Z" stroke-width="16" stroke="url(#paint3_linear_2129_33)" stroke-opacity="0.24" mask="url(#stroke3_2129_33)"/>
+<use xlink:href="#stroke4_2129_33" fill="url(#paint4_linear_2129_33)"/>
+<mask id="stroke5_2129_33" maskUnits="userSpaceOnUse" x="212" y="284" width="88" height="196" fill="black">
+<rect fill="white" x="212" y="284" width="88" height="196"/>
+<use xlink:href="#stroke4_2129_33"/>
+</mask>
+<path d="M256 292C275.882 292 292 304.437 292 319.779V444.222C292 459.563 275.882 472 256 472C236.118 472 220 459.563 220 444.222V319.779C220 304.437 236.118 292 256 292Z" stroke-width="16" stroke="url(#paint5_linear_2129_33)" stroke-opacity="0.24" mask="url(#stroke5_2129_33)"/>
+<use xlink:href="#stroke6_2129_33" fill="url(#paint6_linear_2129_33)"/>
+<mask id="stroke7_2129_33" maskUnits="userSpaceOnUse" x="284" y="212" width="196" height="88" fill="black">
+<rect fill="white" x="284" y="212" width="196" height="88"/>
+<use xlink:href="#stroke6_2129_33"/>
+</mask>
+<path d="M319.779 220H444.222C459.563 220 472 236.118 472 256C472 275.882 459.563 292 444.222 292H319.779C304.437 292 292 275.882 292 256C292 236.118 304.437 220 319.779 220Z" stroke-width="16" stroke="url(#paint7_linear_2129_33)" stroke-opacity="0.24" mask="url(#stroke7_2129_33)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_2129_33" x1="256" y1="40" x2="256" y2="220" gradientUnits="userSpaceOnUse">
+<stop stop-color="#85DC01"/>
+<stop offset="1" stop-color="#477601"/>
+</linearGradient>
+<linearGradient id="paint1_linear_2129_33" x1="256" y1="40" x2="256" y2="220" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#1A1D24"/>
+</linearGradient>
+<linearGradient id="paint2_linear_2129_33" x1="130" y1="220" x2="130" y2="292" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FA1859"/>
+<stop offset="1" stop-color="#940E35"/>
+</linearGradient>
+<linearGradient id="paint3_linear_2129_33" x1="130" y1="220" x2="130" y2="292" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#1A1D24"/>
+</linearGradient>
+<linearGradient id="paint4_linear_2129_33" x1="256" y1="292" x2="256" y2="472" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF5500"/>
+<stop offset="1" stop-color="#993300"/>
+</linearGradient>
+<linearGradient id="paint5_linear_2129_33" x1="256" y1="292" x2="256" y2="472" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#1A1D24"/>
+</linearGradient>
+<linearGradient id="paint6_linear_2129_33" x1="382" y1="220" x2="382" y2="292" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00D7FC"/>
+<stop offset="1" stop-color="#008096"/>
+</linearGradient>
+<linearGradient id="paint7_linear_2129_33" x1="382" y1="220" x2="382" y2="292" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#1A1D24"/>
+</linearGradient>
+<clipPath id="clip0_2129_33">
+<rect width="512" height="512" fill="white"/>
+</clipPath>
+<clipPath id="clip1_2129_33">
+<rect width="448" height="448" fill="white" transform="translate(32 32)"/>
+</clipPath>
+<path id="stroke0_2129_33" d="M292 67.7785C292 52.4369 275.882 40 256 40C236.118 40 220 52.4369 220 67.7785V192.221C220 207.563 236.118 220 256 220C275.882 220 292 207.563 292 192.221V67.7785Z"/>
+<path id="stroke2_2129_33" d="M192.221 220H67.7785C52.4369 220 40 236.118 40 256C40 275.882 52.4369 292 67.7785 292H192.221C207.563 292 220 275.882 220 256C220 236.118 207.563 220 192.221 220Z"/>
+<path id="stroke4_2129_33" d="M292 319.779C292 304.437 275.882 292 256 292C236.118 292 220 304.437 220 319.779V444.222C220 459.563 236.118 472 256 472C275.882 472 292 459.563 292 444.222V319.779Z"/>
+<path id="stroke6_2129_33" d="M444.222 220H319.779C304.437 220 292 236.118 292 256C292 275.882 304.437 292 319.779 292H444.222C459.563 292 472 275.882 472 256C472 236.118 459.563 220 444.222 220Z"/>
+</defs>
+</svg>

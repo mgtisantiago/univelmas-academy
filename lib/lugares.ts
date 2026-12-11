@@ -17,8 +17,13 @@ export type Grupo = {
   readonly nombre: string;
   /** Los días de clase («lunes, miércoles y viernes»). */
   readonly dias: string;
-  /** Hora de inicio y de fin («7:00 a 8:00 pm»). */
+  /** Hora de inicio y de fin («7:00 a 8:30 pm»). */
   readonly horario: string;
+  /**
+   * El día que no cabe en `horario` porque tiene otra hora («Sábados de 10:00
+   * a 11:30 am»). Opcional: sólo lo lleva el grupo que la necesita.
+   */
+  readonly nota?: string;
   /** Día de la primera clase, `AAAA-MM-DD`, en America/Merida. */
   readonly fechaInicio: string;
   readonly cupo: number;
@@ -40,28 +45,20 @@ const SEMILLA: readonly GrupoSemilla[] = [
     id: "g1",
     nombre: "Grupo 1",
     dias: "lunes, miércoles y viernes",
-    horario: "7:00 a 8:00 pm",
+    horario: "7:00 a 8:30 pm",
     fechaInicio: "2027-08-02",
-    cupo: 8,
-    ocupados: 7,
+    cupo: 10,
+    ocupados: 9,
   },
   {
     id: "g2",
     nombre: "Grupo 2",
     dias: "martes y jueves",
     horario: "7:00 a 8:30 pm",
+    nota: "Sábados de 10:00 a 11:30 am",
     fechaInicio: "2027-08-02",
-    cupo: 8,
-    ocupados: 5,
-  },
-  {
-    id: "g3",
-    nombre: "Grupo 3",
-    dias: "sábados",
-    horario: "9:00 am a 12:00 pm",
-    fechaInicio: "2027-08-02",
-    cupo: 8,
-    ocupados: 5,
+    cupo: 10,
+    ocupados: 7,
   },
 ];
 

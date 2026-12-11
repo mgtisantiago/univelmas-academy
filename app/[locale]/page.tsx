@@ -19,6 +19,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
+import { Pelicula } from "@/components/sections/pelicula";
 import { VideoYoutube } from "@/components/sections/video-youtube";
 import {
   Accordion,
@@ -82,7 +83,7 @@ type Contador =
   | { readonly tipo: "sin-grupos" };
 
 /**
- * La Portada: paso 1 del recorrido (PRD 2; prompts/portada.md v8).
+ * La Portada: paso 1 del recorrido (PRD 2; prompts/portada.md v9).
  *
  * Replica la estructura de `design/portada-version-c.html` sin copiar su
  * código. Los 11 tramos viven aquí, de arriba abajo como se ven (P1); cada uno
@@ -217,6 +218,34 @@ function escalon(i: number): CSSProperties {
   return { "--i": i } as CSSProperties;
 }
 
+/**
+ * Texto que rueda letra por letra en la Película (Herencia). El lector de
+ * pantalla lee la frase completa; las letras sueltas quedan ocultas para él.
+ * Cada palabra no se parte entre renglones.
+ */
+function Letras({ texto }: { readonly texto: string }) {
+  let i = 0;
+  return (
+    <>
+      <span className="sr-only">{texto}</span>
+      <span aria-hidden>
+        {texto.split(" ").map((palabra, p) => (
+          <span key={p}>
+            {p > 0 && " "}
+            <span className="inline-block whitespace-nowrap perspective-normal">
+              {[...palabra].map((letra) => (
+                <span key={i} data-toma="letra" className="inline-block" style={escalon(i++)}>
+                  {letra}
+                </span>
+              ))}
+            </span>
+          </span>
+        ))}
+      </span>
+    </>
+  );
+}
+
 /** Un título con su palabra en color de temporada (E2). Se lee completo. */
 function Resaltado({ texto }: { readonly texto: ConColor }) {
   return (
@@ -244,10 +273,24 @@ function Billboard({ copy, cta }: { copy: PortadaCopy["billboard"]; cta: Enlace 
       <div className={cn(CONTENEDOR, "pt-8 pb-16 md:pt-16 lg:pb-18")}>
         <div className="flex max-w-2xl flex-col gap-4">
           <p
-            className="anima-escalon text-sm font-medium tracking-widest text-season-3 uppercase lg:text-base"
+            className="anima-escalon flex flex-wrap items-center gap-x-2.5 gap-y-2 text-base font-medium text-muted-foreground"
             style={escalon(0)}
           >
-            {copy.rotulo}
+            <span className="rounded-sm border border-season-1 px-2 text-sm text-season-1 uppercase">
+              {copy.enVivo}
+            </span>
+            <span className="rounded-sm border border-subtle-foreground px-1.5 text-xs font-bold">
+              <span aria-hidden>{copy.cc.texto}</span>
+              <span className="sr-only">{copy.cc.etiqueta}</span>
+            </span>
+            {copy.ficha.map((dato) => (
+              <span key={dato} className="flex items-center gap-2.5">
+                <span aria-hidden className="text-subtle-foreground">
+                  ·
+                </span>
+                {dato}
+              </span>
+            ))}
           </p>
 
           <h1
@@ -258,32 +301,18 @@ function Billboard({ copy, cta }: { copy: PortadaCopy["billboard"]; cta: Enlace 
           </h1>
 
           <p
-            className="anima-escalon flex flex-wrap items-center gap-x-2.5 gap-y-2 text-base font-medium text-muted-foreground"
+            className="anima-escalon text-sm font-medium tracking-widest text-season-3 uppercase lg:text-base"
             style={escalon(1)}
           >
-            <span className="rounded-sm border border-season-1 px-2 text-sm text-season-1 uppercase">
-              {copy.enVivo}
-            </span>
-            {copy.ficha.map((dato) => (
-              <span key={dato} className="flex items-center gap-2.5">
-                <span aria-hidden className="text-subtle-foreground">
-                  ·
-                </span>
-                {dato}
-              </span>
-            ))}
-            <span className="rounded-sm border border-subtle-foreground px-1.5 text-xs font-bold">
-              <span aria-hidden>{copy.cc.texto}</span>
-              <span className="sr-only">{copy.cc.etiqueta}</span>
-            </span>
+            {copy.rotulo}
           </p>
 
           <p
             className="anima-escalon text-lg leading-normal text-muted-foreground lg:text-xl"
             style={escalon(2)}
           >
-            <b className="text-2xl font-bold text-foreground">{copy.precio}</b> {copy.precioDetalle}
-            <span className="block text-subtle-foreground">{copy.sinContratos}</span>
+            {copy.precioDetalle}
+            <span className="block text-sm text-subtle-foreground">{copy.sinContratos}</span>
           </p>
 
           <div className="anima-escalon mt-1.5 flex flex-col gap-3 sm:flex-row" style={escalon(3)}>
@@ -460,7 +489,7 @@ function Temporadas({ copy }: { copy: PortadaCopy["temporadas"] }) {
                 <TabsTrigger
                   key={temporada.codigo}
                   value={`t${n}`}
-                  className="group/tab anima-entra h-auto w-56 flex-none shrink-0 snap-start items-center justify-start gap-4 rounded-xl border-transparent bg-background/55 px-5 py-4 text-left whitespace-normal text-foreground hover:bg-background/80 data-active:bg-foreground data-active:text-background md:w-full dark:text-foreground dark:data-active:border-transparent dark:data-active:bg-foreground dark:data-active:text-background"
+                  className="group/tab anima-entra h-auto w-56 flex-none shrink-0 snap-start items-center justify-start gap-4 rounded-xl border-transparent bg-background/55 px-5 py-4 text-left whitespace-normal text-foreground hover:bg-background/80 data-active:bg-foreground data-active:text-background md:w-full dark:text-foreground dark:data-active:border-transparent dark:data-active:bg-foreground dark:data-active:text-background data-active:hover:bg-foreground data-active:hover:text-background dark:data-active:hover:text-background"
                   style={escalon(i)}
                 >
                   <span
@@ -475,12 +504,8 @@ function Temporadas({ copy }: { copy: PortadaCopy["temporadas"] }) {
                     <span lang="en" className="block font-heading text-lg font-bold lg:text-xl">
                       {temporada.nombre}
                     </span>
-                    <span className="hidden text-sm text-muted-foreground group-data-active/tab:text-background md:block">
-                      {temporada.logra}
-                    </span>
-                    <span className="mt-1 hidden text-xs text-subtle-foreground md:block md:group-data-active/tab:hidden">
-                      {copy.proyectoPrefijo}
-                      {temporada.proyecto}
+                    <span className="mt-1 hidden text-sm text-subtle-foreground group-data-active/tab:text-background md:block">
+                      {temporada.antojo}
                     </span>
                   </span>
                   <HugeiconsIcon
@@ -508,14 +533,19 @@ function Temporadas({ copy }: { copy: PortadaCopy["temporadas"] }) {
                     FONDO[n],
                   )}
                 >
-                  <Image
-                    src={temporada.motivo}
-                    alt=""
-                    width={400}
-                    height={400}
-                    unoptimized
-                    className="absolute -top-10 -right-2.5 size-72 animate-in opacity-14 duration-300 slide-in-from-bottom-4 motion-reduce:animate-none lg:size-80"
-                  />
+                  {/* La opacidad fija (30 %) va en la caja y la animación en la
+                      imagen: en el mismo elemento, algunos navegadores dejaban
+                      el motivo invisible al cambiar de pestaña. */}
+                  <span aria-hidden className="absolute -top-10 -right-2.5 size-72 opacity-30 lg:size-80">
+                    <Image
+                      src={temporada.motivo}
+                      alt=""
+                      width={400}
+                      height={400}
+                      unoptimized
+                      className="size-full animate-in duration-300 fade-in slide-in-from-bottom-4 motion-reduce:animate-none"
+                    />
+                  </span>
                   <p className="relative text-xs font-bold tracking-widest uppercase">
                     {temporada.rotulo}
                   </p>
@@ -604,6 +634,17 @@ function Metodo({ copy }: { copy: PortadaCopy["metodo"] }) {
                   </span>
                   <MuestraClase muestra={parte.muestra} />
                 </article>
+                <h3 className="mt-5 font-heading text-2xl font-extrabold tracking-tight lg:mt-6 lg:text-3xl">
+                  {parte.titulo}
+                </h3>
+                <p className="mt-2 text-base text-subtle-foreground lg:mt-3 lg:text-lg">
+                  {/* Celular: párrafo corrido. Desde md: un renglón por frase. */}
+                  {parte.renglones.map((renglon) => (
+                    <span key={renglon} className="md:block">
+                      {renglon}{" "}
+                    </span>
+                  ))}
+                </p>
               </li>
             );
           })}
@@ -650,17 +691,31 @@ function Metodo({ copy }: { copy: PortadaCopy["metodo"] }) {
   );
 }
 
-/** La muestra real de cada parte del episodio, en inglés (P11). */
+/**
+ * La muestra real de cada parte del episodio, en inglés (P11). Las tres tienen
+ * la misma estructura (rótulo y ejemplo) y el mismo alto mínimo, para que el
+ * número del póster quede a la misma altura en las tres.
+ */
 function MuestraClase({ muestra }: { readonly muestra: Muestra }) {
-  const caja = "rounded-lg bg-card p-3";
+  /* `relative`: el texto `sr-only` del hueco queda dentro del carrusel. Sin
+     esto se ubicaba contra la página y la hacía más ancha que el celular. */
+  return (
+    <div lang="en" className="relative min-h-28 rounded-lg bg-card p-3">
+      <p className="text-xs tracking-widest text-subtle-foreground uppercase">{muestra.rotulo}</p>
+      <div className="mt-1">
+        <EjemploClase muestra={muestra} />
+      </div>
+    </div>
+  );
+}
 
+function EjemploClase({ muestra }: { readonly muestra: Muestra }) {
   if (muestra.tipo === "post") {
     return (
-      <div lang="en" className={cn(caja, "text-sm")}>
+      <div className="text-sm">
         <p className="mb-1 flex items-center gap-1.5">
-          <span aria-hidden className="size-4.5 rounded-full bg-season-3" />
           <b>{muestra.nombre}</b>
-          <span className="text-subtle-foreground">{muestra.usuario}</span>
+          <span>{muestra.usuario}</span>
         </p>
         <p>
           {muestra.antes}{" "}
@@ -673,28 +728,30 @@ function MuestraClase({ muestra }: { readonly muestra: Muestra }) {
 
   if (muestra.tipo === "hueco") {
     return (
-      <p lang="en" className={cn(caja, "text-base font-medium")}>
-        {muestra.antes}{" "}
-        <span
-          aria-hidden
-          className="inline-block w-10 border-b-2 border-dashed border-subtle-foreground"
-        />
-        <span className="sr-only">___</span> {muestra.despues}
+      /* Bajo 360 px, `text-sm`: así cada frase cabe en su renglón. */
+      <p className="text-sm font-medium xs:text-base">
+        {muestra.frases.map((frase) => (
+          <span key={frase.antes + frase.despues} className="block whitespace-nowrap">
+            {frase.antes}{" "}
+            <span
+              aria-hidden
+              className="inline-block w-6 border-b-2 border-dashed border-subtle-foreground"
+            />
+            <span className="sr-only">___</span> {frase.despues}
+          </span>
+        ))}
       </p>
     );
   }
 
   return (
-    <div lang="en" className={caja}>
-      <p className="text-xs tracking-widest text-subtle-foreground uppercase">{muestra.rotulo}</p>
-      <p className="mt-0.5 text-base font-medium">
-        {muestra.renglones.map((renglon) => (
-          <span key={renglon} className="block">
-            {renglon}
-          </span>
-        ))}
-      </p>
-    </div>
+    <p className="text-base font-medium">
+      {muestra.renglones.map((renglon) => (
+        <span key={renglon} className="block">
+          {renglon}
+        </span>
+      ))}
+    </p>
   );
 }
 
@@ -752,36 +809,57 @@ function Protagonistas({ copy }: { copy: PortadaCopy["protagonistas"] }) {
 
 function Herencia({ copy }: { copy: PortadaCopy["herencia"] }) {
   return (
-    <section aria-labelledby="herencia" className="fondo-herencia py-16 lg:py-32">
+    <Pelicula aria-labelledby="herencia" className="fondo-herencia py-16 lg:py-32">
       <div className={cn(CONTENEDOR, "flex flex-col items-center gap-6 text-center")}>
         <h2 id="herencia" className="font-heading text-2xl font-extrabold tracking-tight lg:text-3xl">
-          {copy.titulo}
+          <Letras texto={copy.titulo} />
         </h2>
-        <p className={NARRATIVA}>{copy.intro}</p>
-        <blockquote className="max-w-4xl font-heading text-3xl leading-tight font-medium tracking-tight text-balance lg:text-5xl">
+        <p data-toma="intro" className={NARRATIVA}>
+          {copy.intro}
+        </p>
+        <blockquote
+          data-toma="cita"
+          className="max-w-4xl font-heading text-3xl leading-tight font-medium tracking-tight text-balance lg:text-5xl"
+        >
           <p>{copy.cita}</p>
         </blockquote>
         <div aria-hidden className="my-3 flex gap-2">
           {TEMPORADAS.map((n) => (
             <span
               key={n}
-              className={cn("anima-llena h-2 w-10 rounded-full lg:w-14", FONDO[n])}
+              data-toma="barra"
+              className={cn("h-2 w-10 origin-left rounded-full lg:w-14", FONDO[n])}
               style={escalon(n - 1)}
             />
           ))}
         </div>
         <p className={NARRATIVA}>
-          {copy.renglones.map((renglon) => (
-            <span key={renglon} className="block">
+          {copy.renglones.map((renglon, i) => (
+            <span key={renglon} data-toma="renglon" className="block" style={escalon(i)}>
               {renglon}
             </span>
           ))}
         </p>
-        <p className="anima-entra mt-2 font-heading text-5xl leading-none font-extrabold lg:text-8xl">
-          {copy.remate}
+        <p
+          data-toma="remate"
+          className="mt-2 font-heading text-4xl leading-none font-extrabold sm:text-5xl lg:text-8xl"
+        >
+          {/* El resaltador es una copia invertida encima que se descubre de
+              izquierda a derecha: cada letra cambia de color justo cuando el
+              trazo la alcanza. */}
+          <span className="relative inline-block px-3 py-2 lg:px-6 lg:py-3">
+            {copy.remate}
+            <span
+              aria-hidden
+              data-toma="resaltador"
+              className="absolute inset-0 rounded-xl bg-foreground px-3 py-2 text-background lg:rounded-2xl lg:px-6 lg:py-3"
+            >
+              {copy.remate}
+            </span>
+          </span>
         </p>
       </div>
-    </section>
+    </Pelicula>
   );
 }
 
@@ -889,17 +967,25 @@ function Lugares({ copy, contador }: { copy: PortadaCopy["contador"]; contador: 
           </div>
         </div>
 
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="grid gap-4 md:grid-cols-2">
           {contador.grupos.map((grupo) => (
-            <li key={grupo.id} className="anima-funde flex flex-col gap-4.5 rounded-2xl bg-card p-6">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h3 className="font-heading text-xl font-extrabold">{grupo.nombre}</h3>
-                  <p className="text-sm">{grupo.dias}</p>
+            // Subgrid: encabezado, sala y «Quedan» comparten filas entre tarjetas, así los asientos quedan a la misma altura.
+            <li
+              key={grupo.id}
+              className="anima-funde flex flex-col gap-4.5 rounded-2xl bg-card p-6 md:row-span-3 md:grid md:grid-rows-subgrid"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="font-heading text-xl font-extrabold">{grupo.nombre}</h3>
+                    <p className="text-sm">{grupo.dias}</p>
+                  </div>
+                  <span className="rounded-sm border border-foreground px-2.5 py-1.5 text-sm font-bold whitespace-nowrap">
+                    {grupo.horario}
+                  </span>
                 </div>
-                <span className="rounded-sm border border-foreground px-2.5 py-1.5 text-sm font-bold whitespace-nowrap">
-                  {grupo.horario}
-                </span>
+                {/* El día con otra hora: a todo lo ancho, para que quepa en un renglón. */}
+                {grupo.nota && <p className="mt-1 text-sm text-muted-foreground">{grupo.nota}</p>}
               </div>
 
               <div aria-hidden>
@@ -919,7 +1005,8 @@ function Lugares({ copy, contador }: { copy: PortadaCopy["contador"]; contador: 
                 <p className="mb-3 text-center text-xs tracking-widest text-muted-foreground uppercase">
                   {copy.pantalla}
                 </p>
-                <div className="mx-auto grid w-fit grid-cols-4 gap-x-3.5 gap-y-2.5">
+                {/* Sala premium: los asientos crecen con la tarjeta y ocupan todo el ancho. */}
+                <div className="grid grid-cols-5 gap-x-3 gap-y-4 sm:gap-y-5 lg:gap-x-4">
                   {/* Primero los ocupados y al final los libres (P14). */}
                   {Array.from({ length: grupo.cupo }, (_, asiento) => (
                     <Asiento key={asiento} libre={asiento >= grupo.cupo - grupo.quedan} />
@@ -943,9 +1030,9 @@ function Asiento({ libre, chico = false }: { readonly libre: boolean; readonly c
   return (
     <span
       className={cn(
-        "block rounded-t-md rounded-b-sm",
-        chico ? "h-4.5 w-5" : "h-6.5 w-7.5",
-        libre ? "bg-foreground" : "bg-subtle-foreground",
+        "block",
+        chico ? "h-4.5 w-5 rounded-t-md rounded-b-sm" : "aspect-6/5 w-full rounded-t-xl rounded-b-md sm:aspect-3/2",
+        libre ? "border-2 border-foreground" : "bg-seat-taken",
       )}
     />
   );
@@ -974,7 +1061,7 @@ function Preguntas({ copy }: { copy: PortadaCopy["preguntas"] }) {
               value={item.pregunta}
               className="border-b border-border data-open:bg-transparent"
             >
-              <AccordionTrigger className="items-center gap-4 rounded-sm px-0 py-6 text-lg font-medium hover:no-underline focus-visible:ring-2 focus-visible:ring-ring lg:text-xl **:data-[slot=accordion-trigger-icon]:hidden">
+              <AccordionTrigger className="items-center gap-4 rounded-sm px-0 py-6 text-xl font-medium hover:no-underline focus-visible:ring-2 focus-visible:ring-ring lg:text-2xl **:data-[slot=accordion-trigger-icon]:hidden">
                 {item.pregunta}
                 <span aria-hidden className="ml-auto text-2xl leading-none font-normal">
                   <span className="group-aria-expanded/accordion-trigger:hidden">+</span>

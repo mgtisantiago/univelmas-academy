@@ -36,8 +36,8 @@ Le habla al único perfil del PRD: papá o mamá que decide y paga. Del recorrid
 | Valor | Dato | Origen |
 | --- | --- | --- |
 | Nombre del sitio | UnivelMas Academy | PRD, título y remitente de los correos (3.5) |
-| Promesa | «En 12 meses, tu hijo domina y avanza en hablar inglés, con clases en vivo en formato de serie.» | PRD 3.2 |
-| Precio | $550.00 MXN al mes con IVA, congelado 12 meses · sin contratos | PRD 3.2 |
+| Promesa | «Habla inglés con clases en vivo en formato de serie» | PRD 3.2 |
+| Precio | $500.00 MXN al mes con IVA, congelado 12 meses · sin contratos | PRD 3.2 |
 | Para quién | Estudiantes de 11 a 15 años, desde cero o desde A1 | PRD 1 |
 | Idioma | `lang="es-MX"`, `og:locale` `es_MX` | PRD 3.4, AGENTS §14 |
 | Color de la barra del navegador | `#0F0F0F` (background) | PRD 3.1 |
@@ -91,7 +91,7 @@ Estado al 1 dic 2026, después del borrado manual. `npx tsc --noEmit` falla con 
 
 | Archivo | Qué hace |
 | --- | --- |
-| `app/icon.svg` | Copia verbatim de `public/logo.svg`: el ícono de la pestaña (P13) |
+| `app/icon.svg` | Copia verbatim de `public/icono.svg`: el ícono de la pestaña (P13) |
 | `app/[locale]/opengraph-image.tsx` | Genera en el build la imagen para compartir de 1200 × 630 (P5) |
 | `app/[locale]/apple-icon.tsx` | Genera en el build el ícono de 180 × 180 para la pantalla de inicio del iPhone (P14) |
 
@@ -109,7 +109,7 @@ Para compartir, sin la marca (la tarjeta ya la muestra): `Inglés en vivo para t
 Plantilla para las demás rutas: `%s · UnivelMas Academy`.
 
 **P2 · Descripción** (≈ 140 caracteres, sólo con datos de PRD 3.2):
-`En 12 meses, tu hijo domina y avanza en hablar inglés, con clases en vivo en formato de serie. $550.00 MXN al mes con IVA, sin contratos.`
+`Habla inglés con clases en vivo en formato de serie. $500.00 MXN al mes con IVA, sin contratos.`
 Es la de la Portada y la descripción por defecto del sitio.
 
 **P3 · Rutas de las pantallas e indexación** (AGENTS §15 deja aquí esta decisión):
@@ -128,22 +128,22 @@ Hoy sólo existe `/es`. Este prompt escribe `robots.txt` con los dos `Disallow` 
 
 **P4 · Datos estructurados**, con datos de PRD 3.2:
 
-- `EducationalOrganization`: `name` UnivelMas Academy, `url` (la Portada), `description` (P2), `logo` con la URL absoluta de `/logo.svg` (v5: Google Imágenes acepta SVG y el archivo mide más de los 112 px mínimos). Sin dirección: el PRD no la trae.
-- `Course`: `name` «Inglés en vivo de 12 meses para estudiantes de 11 a 15 años» (**nombre propuesto**: el PRD no le da nombre al programa), `description` (la promesa), `provider` UnivelMas Academy, `inLanguage` `en` (la materia), `offers` con `price` `550.00`, `priceCurrency` `MXN` y `category` «Mensualidad». Sin precio tachado ni descuentos.
+- `EducationalOrganization`: `name` UnivelMas Academy, `url` (la Portada), `description` (P2), `logo` con la URL absoluta de `/icono.svg`: el + cuadrado de 512 px (Google pide un logo cuadrado de al menos 112 px; el horizontal mide 56 de alto). Sin dirección: el PRD no la trae.
+- `Course`: `name` «Inglés en vivo de 12 meses para estudiantes de 11 a 15 años» (**nombre propuesto**: el PRD no le da nombre al programa), `description` (la promesa), `provider` UnivelMas Academy, `inLanguage` `en` (la materia), `offers` con `price` `500.00`, `priceCurrency` `MXN` y `category` «Mensualidad». Sin precio tachado ni descuentos.
 
 El JSON se escapa (`<` → `<`) antes de insertarlo.
 
 **P5 · Imagen para compartir** (v5): PRD 4 prohíbe fotos de alumnos o familias, así que la tarjeta es **sólo el logo**. Va centrado a 630 × 630 sobre un lienzo de 1200 × 630 en `#0F0F0F`. Como el fondo del logo es ese mismo color, no se ve una orilla. No lleva texto encima porque el título y la descripción de P1 y P2 ya viajan en la tarjeta.
 
-- Facebook y WhatsApp no aceptan SVG en `og:image`, así que se genera un PNG con `ImageResponse` de `next/og`, que ya viene con Next: **sin dependencia nueva**. `app/[locale]/opengraph-image.tsx` lee `public/logo.svg` con `readFile` y lo pinta como `<img>` con data URL. Se genera estático en el build.
+- Facebook y WhatsApp no aceptan SVG en `og:image`, así que se genera un PNG con `ImageResponse` de `next/og`, que ya viene con Next: **sin dependencia nueva**. `app/[locale]/opengraph-image.tsx` lee `public/logo.svg` (horizontal, 352 × 56) con `readFile` y lo pinta como `<img>` con data URL, a 880 px de ancho y el alto que da su proporción (`LOGO_RATIO`), para no deformarlo. Se genera estático en el build.
 - Vive en `[locale]` y no en `app/` porque el root layout está ahí. Su URL (`/es/opengraph-image…`) empieza con el idioma, así que `proxy.ts` no la toca.
 - `alt` (copy en `content/es/seo.ts`, `share.imageAlt`): **«Logo de UnivelMas Academy»**. Se exporta estático tomándolo de `DEFAULT_LOCALE`. Cuando exista un segundo idioma, se cambia a `generateImageMetadata`.
 - `twitter.card` pasa a `summary_large_image`. No se crea `twitter-image`: X usa `og:image` cuando falta `twitter:image`.
 - La imagen aplica a todas las rutas bajo `/es`, incluidas las privadas futuras. No importa, porque esas no se indexan.
 
-**P13 · Ícono de la pestaña** (v5): `app/icon.svg`, copia verbatim de `public/logo.svg`. Next emite `<link rel="icon" href="/icon.svg?…" type="image/svg+xml" sizes="any">`. Va en `app/` y no en `[locale]` porque su URL lleva extensión (`/icon.svg`) y el proxy la deja pasar. **Se descartó `icon.tsx` generado**: su URL es `/icon`, sin extensión, y el proxy la redirigiría a `/es/icon`. **No se agrega `favicon.ico`**: los navegadores actuales usan el `<link>` y `/favicon.ico` sigue en 404 (criterio 17). El archivo queda duplicado en `public/` y en `app/` porque la convención de Next exige que el ícono viva en `app/`. `public/logo.svg` se queda para el JSON-LD y el header futuro.
+**P13 · Ícono de la pestaña** (v5): `app/icon.svg`, copia verbatim de `public/icono.svg` (el + solo, diseñado por Santiago el 11 dic 2026: 512 × 512, sin fondo, cada barra con degradado de su color de temporada; nivel B, no se edita). Next emite `<link rel="icon" href="/icon.svg?…" type="image/svg+xml" sizes="any">`. Va en `app/` y no en `[locale]` porque su URL lleva extensión (`/icon.svg`) y el proxy la deja pasar. **Se descartó `icon.tsx` generado**: su URL es `/icon`, sin extensión, y el proxy la redirigiría a `/es/icon`. **No se agrega `favicon.ico`**: los navegadores actuales usan el `<link>` y `/favicon.ico` sigue en 404 (criterio 17). El archivo queda duplicado en `public/` y en `app/` porque la convención de Next exige que el ícono viva en `app/`. `public/icono.svg` se queda para el JSON-LD y el ícono de iPhone (P14).
 
-**P14 · Ícono de pantalla de inicio en iPhone** (v5): iOS no acepta SVG. `app/[locale]/apple-icon.tsx` genera un PNG de 180 × 180 con el logo a sangre, también con `ImageResponse` y estático en el build. Vive en `[locale]` por la misma razón que P5: `/apple-icon`, sin extensión, chocaría con el proxy.
+**P14 · Ícono de pantalla de inicio en iPhone** (v5): iOS no acepta SVG. `app/[locale]/apple-icon.tsx` genera un PNG de 180 × 180 con `public/icono.svg` (el + cuadrado) a sangre, también con `ImageResponse` y estático en el build. Vive en `[locale]` por la misma razón que P5: `/apple-icon`, sin extensión, chocaría con el proxy.
 
 **P6 · Color de la barra del navegador**: `themeColor` `#0F0F0F`, el background del PRD. Va en `viewport`, no en un componente, así que no rompe AGENTS §5. Hasta la parte 2 la página seguirá con fondo claro: el desajuste es esperado.
 
@@ -178,7 +178,7 @@ El JSON se escapa (`<` → `<`) antes de insertarlo.
 
 | # | Hueco | Quién lo cierra | Efecto aquí |
 | --- | --- | --- | --- |
-| H1 | ~~Archivo del logo y del favicon~~ **Cerrado el 2 dic 2026**: `public/logo.svg` | Santiago, desde el UI kit | Se usa en P4, P5, P13 y P14. No llegó un favicon aparte: el ícono sale del mismo logo |
+| H1 | ~~Archivo del logo y del favicon~~ **Cerrado el 2 dic 2026**: `public/logo.svg` | Santiago, desde el UI kit | El 9 dic 2026 `public/logo.svg` pasó a horizontal (352 × 56, «univel + Academy») y se usa sólo en P5. Santiago aprobó el 11 dic 2026 que P4, P13 y P14 usen `public/icono.svg`, el + solo y cuadrado, en el archivo que él diseñó |
 | H3 | El header con el logo | La primera pantalla que lo necesite (PRD 2) | Fuera de este prompt: el logo aún no se pinta en pantalla |
 | H2 | Dominio | Santiago (PRD 3.3) | La canónica sale de `NEXT_PUBLIC_SITE_URL`, configurada en Netlify. Al llegar el dominio sólo cambia esa variable |
 
@@ -208,7 +208,7 @@ Exactamente los de la sección 4: «Se borra», «Se reescribe», «Se agrega (v
 | 7 | `og:site_name` es «UnivelMas Academy» y `og:locale` es `es_MX` | `curl` de `/es` |
 | 8 | La canónica es `NEXT_PUBLIC_SITE_URL` + `/es` | `curl`, con la variable en `.env.local` |
 | 9 | `<html lang="es-MX">` y `<meta name="theme-color" content="#0F0F0F">` | `curl` de `/es` |
-| 10 | El JSON-LD se parsea y trae un `EducationalOrganization` con `logo` absoluto a `/logo.svg` y un `Course` con oferta `550.00` `MXN` | Extraer el `<script type="application/ld+json">` y pasarlo por `JSON.parse` |
+| 10 | El JSON-LD se parsea y trae un `EducationalOrganization` con `logo` absoluto a `/icono.svg` y un `Course` con oferta `500.00` `MXN` | Extraer el `<script type="application/ld+json">` y pasarlo por `JSON.parse` |
 | 11 | `og:image` es absoluta, de `1200` × `630` y `image/png`, con `og:image:alt` «Logo de UnivelMas Academy»; `twitter:card` es `summary_large_image` | `curl` de `/es` |
 | 12 | `robots.txt` tiene `Disallow: /es/apartar`, `Disallow: /es/mi-lugar` y la URL del sitemap | `curl` de `/robots.txt` |
 | 13 | `sitemap.xml` lista sólo `/es` | `curl` de `/sitemap.xml` |
@@ -220,7 +220,7 @@ Exactamente los de la sección 4: «Se borra», «Se reescribe», «Se agrega (v
 | 19 | La URL de `og:image` responde 200 con `image/png`, y el PNG muestra el logo centrado y completo sobre `#0F0F0F`, sin orillas | `curl -sI` de la URL y abrir el PNG |
 | 20 | `/es` trae `<link rel="icon">` hacia `/icon.svg` con `type="image/svg+xml"`, y esa URL responde 200 sin redirigir | `curl` de `/es` y `curl -s -o /dev/null -w "%{http_code}"` del ícono |
 | 21 | `/es` trae `<link rel="apple-touch-icon">` de `180x180`, y su URL responde 200 con `image/png` | `curl` de `/es` y `curl -sI` del ícono |
-| 22 | `app/icon.svg` es idéntico byte a byte a `public/logo.svg` | `cmp` de los dos archivos |
+| 22 | `app/icon.svg` es idéntico byte a byte a `public/icono.svg` | `cmp` de los dos archivos |
 
 ## 10. Checks y pruebas manuales
 
@@ -258,7 +258,7 @@ Criterios 19 a 22:
 
 ```bash
 curl -s localhost:3000/es | grep -oE '<(meta|link)[^>]*(og:image|twitter:card|rel="icon"|apple-touch-icon)[^>]*>'
-cmp public/logo.svg app/icon.svg && echo idénticos
+cmp public/icono.svg app/icon.svg && echo idénticos
 ```
 
 Prueba manual de la tarjeta: en el deploy preview de Netlify, pega la URL en el depurador de Facebook (Sharing Debugger) y confirma título, descripción, nombre del sitio y **la imagen con el logo**. Mándate el enlace por WhatsApp y confirma que la vista previa muestra el logo.

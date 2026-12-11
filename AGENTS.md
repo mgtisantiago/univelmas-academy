@@ -52,7 +52,7 @@ Si dos fuentes **discrepan** en un mismo valor, no elijas: repórtalo y detente.
 
 **Recorrido.** Ve el anuncio → Portada → Registro → Clase demo → Apartar lugar → Mi lugar. Cinco pasos, cinco pantallas. Contador de lugares, Sello de confianza, Lista de espera y Preguntas frecuentes son componentes dentro de las pantallas, sin pantalla propia.
 
-**Métrica norte.** Por cada grupo abierto: **lugares pagados** (primer mes de $550.00 MXN confirmado) **÷ familias registradas** a la clase demo mientras el grupo estuvo abierto. Intermedia: apartados ÷ registrados, cada semana. Las dos se calculan con las tablas de Supabase, no con eventos del navegador.
+**Métrica norte.** Por cada grupo abierto: **lugares pagados** (primer mes de $500.00 MXN confirmado) **÷ familias registradas** a la clase demo mientras el grupo estuvo abierto. Intermedia: apartados ÷ registrados, cada semana. Las dos se calculan con las tablas de Supabase, no con eventos del navegador.
 
 **Cuando dos caminos empatan, gana el que:**
 
@@ -408,14 +408,17 @@ Tipos en uso: `feat`, `fix`, `docs`, `style`, `chore`, `refactor`.
 
 **`1.0.0` se reserva** para el día que el recorrido completo, de Portada a Mi lugar, esté en producción apartando lugares reales. Antes de eso el sitio vive en `0.x`.
 
-El campo `version` de `package.json` se mantiene sincronizado, pero **la fuente de verdad son los tags anotados** (`git tag -a v0.4.0 -m "..."`).
+**Mientras el sitio viva en `0.x`, la versión vive sólo en el campo `version` de `package.json`** y no se crean tags: el historial de commits ya traza cada cambio. **El primer tag es `v1.0.0`**, anotado (`git tag -a v1.0.0 -m "..."`). Desde ahí, cada versión lleva su tag anotado y el tag es la fuente de verdad, con `package.json` sincronizado.
 
 ## Ramas
 
-- Configuración y mantenimiento: directo a `main`.
-- **Una rama por prompt**: `feat/seo`, `feat/registro`.
+**Mientras Santiago sea el único programador, todo va directo a `main`**, sin ramas ni pull requests: el historial de commits ya traza cada cambio. Cuando entre otra persona al código:
 
-Cada pull request genera un **deploy preview en Netlify con URL propia**: ahí se hacen las capturas de 375/768/1440 del §13. Verificar en local no es lo mismo que verificar en el entorno real.
+- Configuración y mantenimiento siguen directo a `main`.
+- **Una rama por prompt**: `feat/seo`, `feat/registro`.
+- Cada pull request genera un **deploy preview en Netlify con URL propia**: ahí se hacen las capturas de 375/768/1440 del §13.
+
+Mientras tanto, las capturas del §13 se hacen en local y se repiten en el deploy de producción. Verificar en local no es lo mismo que verificar en el entorno real.
 
 ## i18n
 
